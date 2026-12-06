@@ -15,7 +15,8 @@ type ArdUrlEntry = {
 export const ardManifest: { entries: ArdUrlEntry[] } = {
   entries: [
     {
-      identifier: "urn:air:transmuter.net:docs/llms",
+      // PageSpeed runs Lighthouse 13.6, whose URN schema rejects "/".
+      identifier: "urn:air:transmuter.net:docs:llms",
       displayName: "Transmuter for language models",
       type: "application/agent-skills+md",
       url: `${siteUrl}/llms.txt`,
