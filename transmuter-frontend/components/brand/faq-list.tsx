@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import type { FaqItem } from "@/lib/marketing/faq-data";
+import type { LinkedFaqItem, TextPart } from "@/lib/marketing/glossary-linkify";
 
 type FaqListProps = {
-  items: FaqItem[];
-};
+  items: LinkedFaqItem[]
+}
 
 export function FaqList({ items }: FaqListProps) {
   const [open, setOpen] = useState<number[]>([0]);
@@ -36,9 +36,9 @@ export function FaqList({ items }: FaqListProps) {
                 <i aria-hidden />
               </button>
             </h3>
-            {item.answers.map((answer) => (
-              <p className={cn("faq-answer", item.answers[0] !== answer && "faq-answer-extra")} key={answer}>
-                <FaqAnswer text={answer} />
+            {item.answers.map((answer, answerIndex) => (
+              <p className={cn("faq-answer", answerIndex > 0 && "faq-answer-extra")} key={answer.text}>
+                <FaqAnswer parts={answer.parts} />
               </p>
             ))}
           </article>
@@ -48,7 +48,20 @@ export function FaqList({ items }: FaqListProps) {
   );
 }
 
-function FaqAnswer({ text }: { text: string }) {
+function FaqAnswer({ parts }: { parts: TextPart[] }) {
+  return parts.map((part, index) => {
+    if (part.href) {
+      return (
+        <Link className="glossary-link" href={part.href} key={`${index}-${part.text}`}>
+          {part.text}
+        </Link>
+      );
+    }
+    return <DocsAwareText key={`${index}-${part.text}`} text={part.text} />;
+  });
+}
+
+function DocsAwareText({ text }: { text: string }) {
   const parts = text.split(/(\/docs(?:#[\w-]+)?)/g);
   if (parts.length === 1) return text;
 

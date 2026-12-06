@@ -66,13 +66,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     "body": "Transmuter's own token, itself an EOL token. 0.10% of every transfer buys it and burns it. A DAO pool of 10% to 20% is optional. Tokens for that pool are minted, never bought, at the highest of the live price, the 24-hour average and the redemption value, with no premium."
   },
   {
-    "id": "cost",
-    "title": "What does it cost?",
-    "body": "Launching is free. The transfer fee is 0.60% to 2.00%, set at launch, changeable by holder vote at most three times in 12 months, taking effect about four days later. The first 0.60% is 0.20% Transmuter, 0.15% treasury, 0.15% pools, and 0.10% that buys DAO tokens and burns them. Anything above 0.60% goes to burn, the creator, the treasury or the pools. A redemption uses the highest fee in the 12 months before it; end of life uses the highest fee in the 12 months before the vote passed, and later redemptions use that rate. Transmuter can cut its own share for every live token, and a raise reaches only later launches. Mint to Scale is 0.25% on top. Staking is free both ways, with no staking reward."
-  },
-  {
-    "id": "frozen-reserve-asset",
-    "title": "What if a reserve asset is frozen?",
-    "body": "It is left out of redemptions until it can move. Nothing is ever written off."
+    "id": "transfer-fee",
+    "title": "Transfer fee",
+    "body": "0.60% to 2.00% on every transfer, set at launch, changeable by holder vote."
   }
 ]

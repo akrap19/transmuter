@@ -40,7 +40,7 @@ export function BetaForm() {
 				toastError(payload?.error ?? "Could not send your request. Please try again.");
 				return;
 			}
-			toastSuccess("Request sent. We will reach out when a spot opens.");
+			toastSuccess("Request sent. We will reach out.");
 			setSent(true);
 		} catch {
 			toastError("Could not send your request. Please try again.");
@@ -54,7 +54,7 @@ export function BetaForm() {
 			<div className="show" id="success">
 				<div className="check">✓</div>
 				<h3>You are on the list</h3>
-				<p>Thanks for putting your name in early. We onboard in small waves and will reach out as soon as a spot opens for you.</p>
+				<p>Thanks for putting your name in. The MVP beta is open to everyone, and we will reach out.</p>
 			</div>
 		);
 	}
@@ -112,7 +112,7 @@ export function BetaForm() {
 					{sending ? "Sending..." : "Request access"}
 				</button>
 			</div>
-			<p className="access-note">Closed beta. We will only use this to contact you about access.</p>
+			<p className="access-note">We will only use this to contact you about access.</p>
 		</form>
 	);
 }

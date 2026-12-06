@@ -4,10 +4,10 @@ import Script from "next/script";
 import { BrandMotion } from "@/components/brand/brand-motion";
 import { SiteFooter } from "@/components/brand/site-footer";
 import { SiteHeader } from "@/components/brand/site-header";
-import { WalletShell } from "@/components/solana/wallet-shell";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { AppToaster } from "@/components/system/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ardManifestPath } from "@/lib/seo/ard";
 import { assetUrl, defaultOgImagePath, siteName, siteUrl, themeColor, twitterSite } from "@/lib/seo/constants";
 import { siteAllowsIndexing } from "@/lib/seo/indexing";
 import { siteGraph } from "@/lib/seo/json-ld";
@@ -19,12 +19,16 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: true,
 });
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: true,
 });
 
 export const viewport: Viewport = {
@@ -63,24 +67,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link href={ardManifestPath} rel="ard" type="application/ard+json" />
+      </head>
       <body className={`${inter.variable} ${manrope.variable}`}>
         <JsonLdScript data={siteGraph()} />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} strategy="afterInteractive" />
-        <Script id="google-tag" strategy="afterInteractive">
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} strategy="lazyOnload" />
+        <Script id="google-tag" strategy="lazyOnload">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${googleTagId}');`}
         </Script>
-        <WalletShell>
-          <TooltipProvider>
-            <BrandMotion />
-            <AppToaster />
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-          </TooltipProvider>
-        </WalletShell>
+        <TooltipProvider>
+          <BrandMotion />
+          <AppToaster />
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </TooltipProvider>
       </body>
     </html>
   );

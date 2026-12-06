@@ -9,5 +9,6 @@
 - [Holders](https://www.transmuter.net/holders/): What a holder can check, vote on and redeem.
 - [Integrate](https://www.transmuter.net/integrate/): How another launch platform uses the same infrastructure.
 - [Launchpad](https://www.transmuter.net/launchpad/): Create an EOL token.
-- [Access](https://www.transmuter.net/access/): Request a place in the beta.
+- [Simulator](https://www.transmuter.net/simulator/): See what holders could redeem at each point in a token's life.
+- [Access](https://www.transmuter.net/access/): The MVP beta is open to everyone.
 - [Contact](https://www.transmuter.net/contact/): Write to the team at info@transmuter.net.

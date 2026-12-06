@@ -3,16 +3,18 @@ import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { marketingPageGraph } from "@/lib/seo/json-ld";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
 import { routes } from "@/lib/routes";
+import { SimulatorExplainer } from "./explainer";
 import { ValueCalculator } from "./value-calculator";
 
-const title = "Simulator";
+const title = "Token launch simulator: what holders can redeem at any point";
 const description =
-  "Configure a token launch and see what it produces, including what holders can redeem at any time and how a wind-down pays out across price paths.";
+  "Configure a token launch and see what holders could redeem at each point in its life.";
 
 export const metadata: Metadata = marketingPageMetadata({
   path: routes.simulator,
   title,
   description,
+  absoluteTitle: true,
 });
 
 export default function CalculatorPage() {
@@ -48,6 +50,7 @@ export default function CalculatorPage() {
       <section className="simulator-body section-shell">
         <ValueCalculator />
       </section>
+      <SimulatorExplainer />
     </main>
   );
 }

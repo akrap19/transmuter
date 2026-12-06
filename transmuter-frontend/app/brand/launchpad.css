@@ -15,6 +15,14 @@
 	max-width: 720px;
 }
 
+.launch-hero-note {
+	max-width: 720px;
+	color: #aaa8b1;
+	font-size: 16px;
+	line-height: 1.65;
+	margin-top: 18px;
+}
+
 .launch-body {
 	padding: 0 0 120px;
 }

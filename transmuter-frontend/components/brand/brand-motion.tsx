@@ -2,7 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { moveHero, readHeroProgress, revealObserver, watchWaterfall, writeHeroProgress } from "@/components/brand/brand-motion-effects";
+import {
+  createHeroPointer,
+  pageScrollProgress,
+  revealObserver,
+  watchWaterfall,
+} from "@/components/brand/brand-motion-effects";
 
 export function BrandMotion() {
   const pathname = usePathname();
@@ -14,38 +19,44 @@ export function BrandMotion() {
     const reveals = document.querySelectorAll(".reveal");
     const observer = revealObserver(reveals, reduce);
     const waterfall = watchWaterfall(reduce);
+    const hero = document.querySelector<HTMLElement>(".home-hero");
+    const depth = document.querySelector<HTMLElement>(".hero-depth");
+    const pointer = createHeroPointer(hero, depth);
     let frame = 0;
+    let scrollHeight = root.scrollHeight;
+
+    const writeScroll = () => {
+      root.style.setProperty("--progress", pageScrollProgress(window.scrollY, scrollHeight, window.innerHeight));
+      header?.classList.toggle("scrolled", window.scrollY > 24);
+    };
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const heroProgress = readHeroProgress(reduce);
-        const max = root.scrollHeight - window.innerHeight;
-        const progress = max > 0 ? String(Math.min(1, window.scrollY / max)) : "0";
-        root.style.setProperty("--progress", progress);
-        header?.classList.toggle("scrolled", window.scrollY > 24);
-        writeHeroProgress(root, heroProgress);
+        writeScroll();
       });
+    };
+    const onResize = () => {
+      scrollHeight = root.scrollHeight;
+      pointer.measure();
+      onScroll();
     };
     const onPointer = (event: PointerEvent) => {
       root.style.setProperty("--mouse-x", `${event.clientX}px`);
       root.style.setProperty("--mouse-y", `${event.clientY}px`);
     };
-    const hero = document.querySelector<HTMLElement>(".home-hero");
-    const depth = document.querySelector<HTMLElement>(".hero-depth");
-    const onHeroMove = (event: PointerEvent) => moveHero(hero, depth, event);
-    const onHeroLeave = () => {
-      depth?.style.setProperty("--hero-x", "0px");
-      depth?.style.setProperty("--hero-y", "0px");
-    };
 
-    onScroll();
+    scrollHeight = root.scrollHeight;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      writeScroll();
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     if (window.matchMedia("(pointer:fine)").matches) {
       window.addEventListener("pointermove", onPointer, { passive: true });
-      hero?.addEventListener("pointermove", onHeroMove, { passive: true });
-      hero?.addEventListener("pointerleave", onHeroLeave, { passive: true });
+      hero?.addEventListener("pointermove", pointer.move, { passive: true });
+      hero?.addEventListener("pointerleave", pointer.leave, { passive: true });
     }
 
     return () => {
@@ -53,10 +64,10 @@ export function BrandMotion() {
       waterfall?.disconnect();
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointer);
-      hero?.removeEventListener("pointermove", onHeroMove);
-      hero?.removeEventListener("pointerleave", onHeroLeave);
+      hero?.removeEventListener("pointermove", pointer.move);
+      hero?.removeEventListener("pointerleave", pointer.leave);
     };
   }, [pathname]);
 

@@ -1081,6 +1081,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .glossary-section article { border: 1px solid var(--line-soft); border-radius: 18px; padding: 28px; }
 .glossary-section h2 { font-size: 28px; color: var(--gold-light); }
 .glossary-section p { color: #8d877d; font-size:14px; line-height: 1.7; }
+.glossary-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.glossary-link:hover { color: var(--gold-light); }
 
 .access-section { padding-top: 40px; }
 .access-form { max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }

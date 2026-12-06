@@ -4,6 +4,7 @@ import { glossaryTerms } from "@/lib/marketing/glossary-data";
 import { contentUpdatedIso, indexableStaticPaths, organizationNode, siteUrl } from "@/lib/seo/constants";
 import { coinShareDescription, coinShareMetadata, shareImageUrl, unlistedCoinMetadata } from "@/lib/seo/coin-metadata";
 import { docsPageGraph, glossaryPageGraph, siteGraph } from "@/lib/seo/json-ld";
+import { indexNowKey, indexNowKeyPath } from "@/lib/seo/indexnow";
 import { isIndexableHost, siteAllowsIndexing } from "@/lib/seo/indexing";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
 import { metaDescription } from "@/lib/seo/text";
@@ -83,6 +84,7 @@ describe("search metadata", () => {
   });
 
   it("names the X profile on the organization and publishes the site without a coin search box", () => {
+    expect(organizationNode().description).toContain("Value recovery infrastructure for tokens on Solana");
     expect(organizationNode().sameAs).toEqual(["https://x.com/TransmuterTMI"]);
     const graph = siteGraph() as {
       "@graph": { "@type": string; "@id"?: string; publisher?: { "@id": string }; potentialAction?: unknown }[];
@@ -91,6 +93,11 @@ describe("search metadata", () => {
     expect(website?.["@id"]).toBe(`${siteUrl}/#website`);
     expect(website?.publisher).toEqual({ "@id": `${siteUrl}/#organization` });
     expect(website?.potentialAction).toBeUndefined();
+  });
+
+  it("hosts an IndexNow key at a public URL", () => {
+    expect(indexNowKeyPath).toBe(`/${indexNowKey}.txt`);
+    expect(indexNowKey).toMatch(/^[a-f0-9]{32}$/);
   });
 
   it("keeps coin URLs out of the sitemap and dates the static pages", () => {
@@ -138,6 +145,7 @@ describe("search metadata", () => {
     const termSet = graph["@graph"].find((node) => node["@type"] === "DefinedTermSet");
     expect(termSet?.hasDefinedTerm?.map((term) => term.description)).toEqual(glossaryTerms.map((term) => term.body));
     expect(termSet?.hasDefinedTerm?.map((term) => term["@id"])).toContain(`${siteUrl}/glossary/#pools`);
+    expect(termSet?.hasDefinedTerm?.map((term) => term["@id"])).toContain(`${siteUrl}/glossary/#transfer-fee`);
   });
 
   it("escapes script-breaking characters in JSON-LD", () => {

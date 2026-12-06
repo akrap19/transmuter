@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FaqList } from "@/components/brand/faq-list";
+import { betaNote } from "@/lib/marketing/beta-note";
 import { homeFaqs } from "@/lib/marketing/home-faq";
+import { linkFaqItems } from "@/lib/marketing/glossary-linkify";
 import { routes } from "@/lib/routes";
 
 const rails = ["Reserves", "Governed escrow", "Pools nobody can pull or drain", "End of life"];
@@ -49,7 +51,7 @@ export function HomeFaq() {
         </h2>
         <p>The short version before you go deeper.</p>
       </div>
-      <FaqList items={homeFaqs} />
+      <FaqList items={linkFaqItems(homeFaqs)} />
       <div className="faq-more">
         <Link className="text-link" href={routes.faq}>
           Read the full FAQ →
@@ -70,10 +72,7 @@ export function HomeClose() {
       <div className="closing-content reveal">
         <p className="eyebrow">BETA TESTING</p>
         <h2>Launch with the ending already written.</h2>
-        <p>
-          The MVP beta is open to everyone. It is not the full product, and its backing ratio display reads lower
-          than the real figure because it does not count the pools&apos; share yet.
-        </p>
+        <p>{betaNote}</p>
         <div className="hero-actions closing-actions">
           <Link className="button button-primary" href={routes.access}>
             Beta testing
