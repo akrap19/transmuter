@@ -18,27 +18,40 @@ export function revealObserver(reveals: NodeListOf<Element>, reduce: boolean) {
   return observer;
 }
 
-/** Read the hero scroll progress before any style write in the same frame. */
-export function readHeroProgress(reduce: boolean): number | null {
-  if (reduce) return null;
-  const hero = document.querySelector(".home-hero");
-  if (!hero) return null;
-  const bounds = hero.getBoundingClientRect();
-  return Math.max(0, Math.min(1, -bounds.top / Math.max(1, bounds.height)));
+export function pageScrollProgress(scrollY: number, scrollHeight: number, innerHeight: number): string {
+  const max = scrollHeight - innerHeight;
+  if (max <= 0) return "0";
+  return String(Math.min(1, scrollY / max));
 }
 
-export function writeHeroProgress(root: HTMLElement, progress: number | null) {
-  if (progress == null) return;
-  root.style.setProperty("--rebrand-hero-shift", `${progress * 28}px`);
+export function heroParallax(
+  clientX: number,
+  clientY: number,
+  box: { left: number; top: number; width: number; height: number },
+): { x: string; y: string } {
+  const x = ((clientX - box.left) / box.width - 0.5) * 18;
+  const y = ((clientY - box.top) / Math.max(box.height, 1) - 0.5) * 14;
+  return { x: `${x.toFixed(2)}px`, y: `${y.toFixed(2)}px` };
 }
 
-export function moveHero(hero: HTMLElement | null, depth: HTMLElement | null, event: PointerEvent) {
-  if (!hero || !depth) return;
-  const bounds = hero.getBoundingClientRect();
-  const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 18;
-  const y = ((event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5) * 14;
-  depth.style.setProperty("--hero-x", `${x.toFixed(2)}px`);
-  depth.style.setProperty("--hero-y", `${y.toFixed(2)}px`);
+export function createHeroPointer(hero: HTMLElement | null, depth: HTMLElement | null) {
+  let box: DOMRect | null = null;
+  const measure = () => {
+    box = hero?.getBoundingClientRect() ?? null;
+  };
+  const move = (event: PointerEvent) => {
+    if (!hero || !depth) return;
+    if (!box) measure();
+    if (!box) return;
+    const offset = heroParallax(event.clientX, event.clientY, box);
+    depth.style.setProperty("--hero-x", offset.x);
+    depth.style.setProperty("--hero-y", offset.y);
+  };
+  const leave = () => {
+    depth?.style.setProperty("--hero-x", "0px");
+    depth?.style.setProperty("--hero-y", "0px");
+  };
+  return { measure, move, leave };
 }
 
 function applyWaterfallStage(visual: HTMLElement, steps: HTMLElement[], next: number) {

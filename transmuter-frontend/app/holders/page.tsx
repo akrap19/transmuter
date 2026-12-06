@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GlossaryLink } from "@/components/brand/glossary-link";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { marketingPageGraph } from "@/lib/seo/json-ld";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
@@ -18,14 +19,17 @@ export const metadata: Metadata = marketingPageMetadata({
 
 const terms = [
   {
+    id: "backing-ratio",
     title: "Backing ratio",
     body: "Reserves against market cap. Price-based, used for display and for the Mint to Scale gate.",
   },
   {
+    id: "transfer-fee",
     title: "Transfer fee",
     body: "0.60% to 2.00% on every transfer, set at launch, changeable by holder vote. A redemption uses the highest fee in the 12 months before it; end of life uses the highest fee in the 12 months before the vote passed, and later redemptions use that rate.",
   },
   {
+    id: "dao-token",
     title: "DAO token",
     body: "Transmuter's own token, itself an EOL token. 0.10% of every transfer buys it and burns it. A DAO pool of 10% to 20% is optional. Tokens for that pool are minted, never bought, at the highest of the live price, the 24-hour average and the redemption value, with no premium.",
   },
@@ -49,9 +53,11 @@ export default function HoldersPage() {
         <p className="eyebrow">FOR HOLDERS</p>
         <h1>What stands behind the token you hold.</h1>
         <p>
-          EOL tokens have an isolated treasury and defined end of life rules. Some teams set an escrow schedule; others
-          launch with no escrow. The contract terms, rather than a venue endorsement, tell you what was configured.
-          Any holder can redeem at any time.
+          <GlossaryLink id="eol-token">EOL tokens</GlossaryLink> have an isolated{" "}
+          <GlossaryLink id="treasury">treasury</GlossaryLink> and defined{" "}
+          <GlossaryLink id="end-of-life">end of life</GlossaryLink> rules. Some teams set an{" "}
+          <GlossaryLink id="escrow">escrow</GlossaryLink> schedule; others launch with no escrow. The contract terms,
+          rather than a venue endorsement, tell you what was configured. Any holder can redeem at any time.
         </p>
       </section>
       <section className="content-section section-shell">
@@ -59,8 +65,10 @@ export default function HoldersPage() {
         <h2>Three words worth knowing.</h2>
         <div className="entry-grid">
           {terms.map((term) => (
-            <article key={term.title}>
-              <h3>{term.title}</h3>
+            <article key={term.id}>
+              <h3>
+                <GlossaryLink id={term.id}>{term.title}</GlossaryLink>
+              </h3>
               <p>{term.body}</p>
             </article>
           ))}
@@ -78,9 +86,10 @@ export default function HoldersPage() {
         <p className="eyebrow">WHAT YOU RECEIVE</p>
         <h2>A share of each reserve asset.</h2>
         <p>
-          A holder receives a share of each reserve asset, of USDC not yet converted, and of the pools&apos; cash. It is
-          a quantity, counted in the assets, and it can fall when people sell above it or when the reserve assets fall
-          in price. Holders own the pools and the treasury, and the contract manages them.
+          A holder receives a share of each <GlossaryLink id="reserve-assets">reserve asset</GlossaryLink>, of USDC not
+          yet converted, and of the <GlossaryLink id="pools">pools&apos; cash</GlossaryLink>. It is a quantity, counted
+          in the assets, and it can fall when people sell above it or when the reserve assets fall in price. Holders own
+          the pools and the treasury, and the contract manages them.
         </p>
       </section>
       <section className="content-section section-shell">

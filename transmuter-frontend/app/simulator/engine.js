@@ -2244,8 +2244,7 @@ let FEE_LAST='ft';
 // ── event menu ──────────────────────────────────────────────────────────────────────────────
 // Vesting presets. Each is [label, unlocked at listing %, cliff months, vest months]. They only
 // write to the three controls, so a preset and a hand-set schedule are the same thing underneath.
-// There is deliberately no 'No vesting' preset: team tokens always vest, so an all-at-listing
-// schedule is not a thing a founder should be able to pick off a button.
+// There is no all-at-listing vest. Team tokens always vest; set Team to 0% for no team allocation.
 const VEST_PRESETS=[['12 mo linear',0,0,12],['24 mo linear',0,0,24],
                     ['6 + 12',0,6,12],['6 + 18',0,6,18],['12 + 12',0,12,12],['12 + 24',0,12,24]];
 (function(){

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { BetaForm } from "@/app/access/beta-form";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
+import { betaNote } from "@/lib/marketing/beta-note";
 import { marketingPageGraph } from "@/lib/seo/json-ld";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
 
 const accessTitle = "Join the Transmuter beta";
-const accessDescription =
-  "Transmuter is opening a closed beta. Tell us who you are and we will reach out when a spot opens.";
+const accessDescription = betaNote;
 
 export const metadata: Metadata = marketingPageMetadata({
   path: "/access",
@@ -32,10 +32,7 @@ export default function AccessPage() {
       <section className="subhero access-hero section-shell">
         <p className="eyebrow">BETA TESTING</p>
         <h1>Join the beta.</h1>
-        <p>
-          This is a working beta for people who want to test the launchpad before it opens. Spots are limited. Tell us
-          a little about you and we will reach out when yours opens.
-        </p>
+        <p>{betaNote}</p>
       </section>
 
       <section className="access-section section-shell">

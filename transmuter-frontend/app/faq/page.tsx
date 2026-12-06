@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FaqList } from "@/components/brand/faq-list";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { faqGroups } from "@/lib/marketing/faq-data";
+import { linkFaqGroups } from "@/lib/marketing/glossary-linkify";
 import { faqPageGraph, marketingPageGraph } from "@/lib/seo/json-ld";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
 
@@ -39,7 +40,7 @@ export default function FaqPage() {
         <p>All figures describe the current design and may change before launch.</p>
       </section>
       <section className="faq-section section-shell full-faq">
-        {faqGroups.map((group) => (
+        {linkFaqGroups(faqGroups).map((group) => (
           <div className="faq-group" key={group.id}>
             <h2 id={group.id}>{group.title}</h2>
             <FaqList items={group.items} />

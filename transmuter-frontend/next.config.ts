@@ -1,5 +1,9 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 import { routes } from "./lib/routes";
+
+const modernPolyfill = path.join(__dirname, "lib/modern-polyfill.js");
+const nextPolyfillModule = path.join(__dirname, "node_modules/next/dist/build/polyfills/polyfill-module.js");
 
 const legacyRoutes = {
   home: "/transmuter_home_animated.html",
@@ -22,6 +26,30 @@ const nextConfig: NextConfig = {
     "@solana/wallet-adapter-react",
     "@solana/wallet-adapter-react-ui",
   ],
+  turbopack: {
+    resolveAlias: {
+      "../build/polyfills/polyfill-module": "./lib/modern-polyfill.js",
+      "next/dist/build/polyfills/polyfill-module": "./lib/modern-polyfill.js",
+    },
+  },
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      [nextPolyfillModule]: modernPolyfill,
+    };
+    return config;
+  },
+  async headers() {
+    return [
+      {
+        source: "/.well-known/ard.json",
+        headers: [
+          { key: "Content-Type", value: "application/ard+json; charset=utf-8" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/og-image.png", destination: "/opengraph-image" },

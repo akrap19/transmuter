@@ -66,7 +66,8 @@ export default function IntegratePage() {
         <h2>An isolated treasury in the assets the creator picks.</h2>
         <p>
           Each project keeps its own treasury, holding its own basket of BTC, SOL and USDC, 1 to 5 of them. Where the
-          project chooses, an optional DAO pool is the only link between tokens.
+          project chooses, an optional DAO pool is the only link between tokens. 0.10% of every transfer buys DAO tokens
+          and burns them, and a DAO pool is optional.
         </p>
       </section>
       <section className="content-section section-shell">

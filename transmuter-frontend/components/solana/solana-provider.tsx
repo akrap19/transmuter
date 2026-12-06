@@ -6,7 +6,7 @@ import { WalletModalProvider } from '@solana/wallet-adapter-react-ui'
 import { EMPTY_WALLETS, solanaEndpoint } from '@/lib/solana/config'
 import { solanaConnectionConfig } from '@/lib/solana/rpc-fetch'
 
-import '@solana/wallet-adapter-react-ui/styles.css'
+import '@/app/wallet-adapter.css'
 
 type SolanaProviderProps = {
 	children: ReactNode

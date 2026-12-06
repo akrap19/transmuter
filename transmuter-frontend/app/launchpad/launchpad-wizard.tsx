@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { betaNote } from "@/lib/marketing/beta-note";
 import { LaunchSuccess } from "./launch-success";
 import { LaunchpadProvider, useLaunchpad } from "./launchpad-context";
 import { PreviewSidebar } from "./preview-sidebar";
@@ -61,6 +62,7 @@ function WizardContent() {
         <p className="launch-hero-note">
           0.10% of every transfer buys DAO tokens and burns them, and a DAO pool is optional.
         </p>
+        <p className="launch-hero-note">{betaNote}</p>
       </section>
       <section className="launch-body section-shell page-wrapper">
         <StepsBar />
