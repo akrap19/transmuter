@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 import { ardManifest, ardManifestPath, ardManifestUrl } from "@/lib/seo/ard";
 import { siteUrl } from "@/lib/seo/constants";
 
-const URN = /^urn:air:[a-z0-9.-]+:[^:]+(?::[^:]+)?$/;
+/** JSON Schema pattern from Lighthouse 13.6 (the build PageSpeed Insights runs). */
+const URN_SCHEMA = /^urn:air:[a-zA-Z0-9.-]+(:[a-zA-Z0-9._-]+)+$/;
+/** Runtime check from the same Lighthouse build. A slash in the name fails both. */
+const URN_RUNTIME = /^urn:air:([a-zA-Z0-9.-]+)(?::([a-zA-Z0-9._:-]+))?:([a-zA-Z0-9._-]+)$/;
 
 describe("ARD manifest", () => {
   it("is a valid well-known catalog of agent resources", () => {
@@ -13,7 +16,8 @@ describe("ARD manifest", () => {
     expect(ardManifest.entries.length).toBeGreaterThan(0);
 
     for (const entry of ardManifest.entries) {
-      expect(entry.identifier).toMatch(URN);
+      expect(entry.identifier).toMatch(URN_SCHEMA);
+      expect(entry.identifier).toMatch(URN_RUNTIME);
       expect(entry.identifier).toContain("transmuter.net");
       expect(entry.displayName.length).toBeGreaterThan(0);
       expect(entry.type).toMatch(/^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/i);
@@ -27,7 +31,7 @@ describe("ARD manifest", () => {
   it("points at the public llms.txt already served for agents", () => {
     const llms = ardManifest.entries.find((entry) => entry.type === "application/agent-skills+md");
     expect(llms).toMatchObject({
-      identifier: "urn:air:transmuter.net:docs/llms",
+      identifier: "urn:air:transmuter.net:docs:llms",
       url: `${siteUrl}/llms.txt`,
     });
   });
