@@ -8,7 +8,7 @@
 | Type | New page: guide |
 | Status | Release 1 (single release) |
 | Title tag | Can the team pull liquidity after a token launch? |
-| Meta description | On Transmuter, nobody can pull or drain a token's pools. They grow with every transfer and unwind only at end of life, when holders are paid out. |
+| Meta description | On Transmuter, nobody can pull or drain a token's pools. A redemption takes only the redeemer's share; the pools unwind in full only at end of life. |
 | Canonical | `https://www.transmuter.net/learn/can-launch-liquidity-be-pulled/` |
 | Breadcrumb | Home > Learn > Liquidity |
 | Linked from | /learn/ (Guides), /faq/ ("Can liquidity be pulled after launch?"), homepage guides row, sibling guides |
@@ -23,7 +23,7 @@
       "@type": "TechArticle",
       "@id": "https://www.transmuter.net/learn/can-launch-liquidity-be-pulled/#article",
       "headline": "Can the team pull the liquidity after a token launches?",
-      "description": "On Transmuter, nobody can pull or drain a token's pools. They grow with every transfer and unwind only at end of life, when holders are paid out.",
+      "description": "On Transmuter, nobody can pull or drain a token's pools. A redemption takes only the redeemer's share; the pools unwind in full only at end of life.",
       "url": "https://www.transmuter.net/learn/can-launch-liquidity-be-pulled/",
       "mainEntityOfPage": "https://www.transmuter.net/learn/can-launch-liquidity-be-pulled/",
       "inLanguage": "en",
@@ -53,7 +53,7 @@
 
 *Last updated: [date] · Transmuter team*
 
-Not on Transmuter. A token's pools belong to its holders, and the contract manages them. Nobody can pull or drain them: not the creator, not Transmuter. At launch the pools take at least 10% of supply, paired at the sale price. They unwind only at end of life, when their cash is paid out to holders.
+Not on Transmuter. A token's pools belong to its holders, and the contract manages them. Nobody can pull or drain them: not the creator, not Transmuter. At launch the pools take at least 10% of supply, paired at the sale price. A redemption takes only the redeemer's own share; the pools unwind in full only at end of life.
 
 ## Why buyers ask
 
@@ -73,11 +73,11 @@ When liquidity is pulled, a buyer still holds the token but has nothing left to 
 
 ## Why the pools count for holders
 
-The pools' cash is part of the reserves. A holder who redeems receives a share of it, alongside a share of the treasury and of any USDC not yet converted.
+The pools' cash is part of the reserves. A holder who redeems receives a share of it, alongside a share of the treasury and of any USDC not yet converted. A redemption takes only the redeemer's own share; the rest of the pools stays in place.
 
 ## When the pools unwind
 
-Only at end of life. After a 30-day holder vote and a 48-hour wait, the pools unwind, the end-of-life fee is taken, and what is left is paid out to holders in the reserve assets, together with the treasury.
+In full, only at end of life. After a 30-day holder vote and a 48-hour wait, the pools are withdrawn, not sold. The end-of-life fee is taken, and what is left is paid out to holders in kind, together with the treasury.
 
 ## Who can change this
 
@@ -86,6 +86,7 @@ The reserves program can be upgraded so bugs can be fixed. For now that takes Tr
 ## Related
 
 - [Locked liquidity, burned LP or pools nobody can pull](/learn/locked-liquidity-vs-pools-nobody-can-pull/)
+- [What should a token buyer check before buying?](/learn/what-to-check-before-buying-a-token/)
 - [How do I run a token presale buyers can check?](/learn/run-a-presale-buyers-can-check/)
 - [Pools, in the glossary](/glossary/#pools)
 

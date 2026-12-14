@@ -1,5 +1,5 @@
 # Transmuter
-> Value recovery infrastructure for tokens on Solana. Tokens launched on Transmuter hold their own basket of reserve assets from the first block, with escrow, pools nobody can pull or drain, and end of life rules set before trading. Contracts are not yet audited; the audit is planned for the first half of 2027, and nothing launches before it.
+> Value recovery infrastructure for tokens on Solana. Tokens launched on Transmuter hold their own reserves from the first block, with escrow where a project sets one, pools nobody can pull or drain, and end of life rules set before trading. Contracts are not yet audited; the audit is planned for the first half of 2027, and nothing launches before it.
 
 ## Start here
 - [Learn](https://www.transmuter.net/learn/): guides, most asked questions, key terms and the full docs
@@ -12,6 +12,7 @@
 - [What happens to a token when the team stops building?](https://www.transmuter.net/learn/what-happens-when-a-token-project-ends/)
 - [Escrow or vesting: what does each protect?](https://www.transmuter.net/learn/escrow-vs-vesting/)
 - [Locked liquidity, burned LP or pools nobody can pull](https://www.transmuter.net/learn/locked-liquidity-vs-pools-nobody-can-pull/)
+- [What should a token buyer check before buying?](https://www.transmuter.net/learn/what-to-check-before-buying-a-token/)
 
 ## Reference
 - [How Transmuter works](https://www.transmuter.net/docs/): reserves, escrow, fees, Mint to Scale, end of life, governance

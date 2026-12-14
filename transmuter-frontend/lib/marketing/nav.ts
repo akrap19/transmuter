@@ -15,7 +15,7 @@ export type LearnMenuGroup = {
   links: LearnMenuItem[];
 };
 
-// Header: app actions, then Learn (hub + menu), Integrate, wallet slot, Beta CTA.
+// Header: Explore, Launchpad, Simulator, Integrate, Learn, wallet slot, Beta CTA.
 export const headerPrimaryLinks: SiteLink[] = [
   { label: "Explore", href: routes.coins },
   { label: "Launchpad", href: routes.launchpad },
@@ -45,8 +45,13 @@ export const learnMenuGroups: LearnMenuGroup[] = [
     ],
   },
   {
-    label: "Holding a token",
+    label: "Buying or holding a token",
     links: [
+      {
+        label: "Before you buy",
+        hint: "What to check in a token before buying",
+        href: learnGuidePath("what-to-check-before-buying-a-token"),
+      },
       {
         label: "For holders",
         hint: "What backs a token and what you can redeem",

@@ -33,8 +33,8 @@ export const organizationId = `${siteUrl}/#organization`;
 export const websiteId = `${siteUrl}/#website`;
 
 /** Public copy revision. Sitemap `lastmod` and the docs date use this. */
-export const contentUpdatedIso = "2026-12-06";
-export const contentUpdatedLabel = "6 December 2026";
+export const contentUpdatedIso = "2026-12-09";
+export const contentUpdatedLabel = "9 December 2026";
 export const contentLastModified = new Date(`${contentUpdatedIso}T00:00:00.000Z`);
 
 export function organizationNode() {

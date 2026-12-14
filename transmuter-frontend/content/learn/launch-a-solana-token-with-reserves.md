@@ -8,7 +8,7 @@
 | Type | New page: guide |
 | Status | Release 1 (single release) |
 | Title tag | How to launch a Solana token with reserves behind it |
-| Meta description | Launch free on Transmuter: pick a basket of BTC, SOL and USDC, and the token holds its own treasury from the first block. |
+| Meta description | Launch free on Transmuter: pick a basket of reserve assets from BTC, SOL and USDC, and the token holds its own reserves from the first block. |
 | Canonical | `https://www.transmuter.net/learn/launch-a-solana-token-with-reserves/` |
 | Breadcrumb | Home > Learn > Launch with reserves |
 | Linked from | /learn/ (Guides), sibling guides, /simulator/ text block |
@@ -23,7 +23,7 @@
       "@type": "TechArticle",
       "@id": "https://www.transmuter.net/learn/launch-a-solana-token-with-reserves/#article",
       "headline": "How do I launch a Solana token with reserves behind it?",
-      "description": "Launch free on Transmuter: pick a basket of BTC, SOL and USDC, and the token holds its own treasury from the first block.",
+      "description": "Launch free on Transmuter: pick a basket of reserve assets from BTC, SOL and USDC, and the token holds its own reserves from the first block.",
       "url": "https://www.transmuter.net/learn/launch-a-solana-token-with-reserves/",
       "mainEntityOfPage": "https://www.transmuter.net/learn/launch-a-solana-token-with-reserves/",
       "inLanguage": "en",
@@ -53,7 +53,7 @@
 
 *Last updated: [date] · Transmuter team*
 
-On Transmuter, launching is free. You pick a basket of one to five reserve assets from BTC, SOL and USDC, and the token holds its own treasury from the first block. Every transfer pays a fee of 0.60% to 2.00%, and part of it goes to the treasury and the pools. End of life rules are set before trading starts.
+On Transmuter, launching is free. You pick a basket of one to five reserve assets (at launch the choice is BTC, SOL and USDC), and the token holds its own reserves from the first block. Every transfer pays a fee of 0.60% to 2.00%, and part of it goes to the treasury and the pools. End of life rules are set before trading starts.
 
 ## What backs the token
 
@@ -66,7 +66,7 @@ A DAO pool can be added; it is optional. Holders own the pools and the treasury,
 
 ## Picking the basket
 
-- One to five of BTC, SOL and USDC. Three to four is the recommendation.
+- One to five assets; at launch the choice is BTC, SOL and USDC. Three to four is the recommendation.
 - Assets are collected by fixed ratios. The basket is never rebalanced and nothing in it is ever written off.
 - Each token holds its own basket. There is no shared reserve, so no other token's treasury is mixed with yours.
 - If a reserve asset is frozen, it is left out of redemptions until it can move.
@@ -100,7 +100,7 @@ Any holder can redeem at any time, in the assets themselves. They receive a shar
 2. Set the transfer fee, between 0.60% and 2.00%.
 3. Set the supply split: the public sale at least 25%, the pools at least 10%, the team at most 30% and investors at most 30%, both always vested.
 4. Set the raise, and an escrow with its schedule if the project needs one.
-5. Run the sale, at a fixed price or as an overflow sale. Deposits are final once it closes; if finalisation fails, every depositor gets their USDC back.
+5. Run the sale, at a fixed price or as an overflow sale. Deposits can be withdrawn until the sale closes, for a small fee, and are final once it closes; if finalisation fails, every depositor gets their USDC back.
 6. After a 10-minute public countdown, the pools are seeded and claims open.
 
 [How to run a presale buyers can check](/learn/run-a-presale-buyers-can-check/) covers steps 4 to 6 in full.

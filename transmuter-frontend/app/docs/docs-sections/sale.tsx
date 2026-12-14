@@ -3,8 +3,8 @@ export function SaleSection() {
     <section id="the-public-sale">
       <h2>The public sale</h2>
       <p>
-        Sales are raised in <strong>USDC</strong>. Deposits are withdrawable in full at any time until
-        the sale closes, and tokens distribute only at finalisation, by claim.
+        Sales are raised in <strong>USDC</strong>. Deposits can be withdrawn at any time until the sale
+        closes, for a small fee, and tokens distribute only at finalisation, by claim.
       </p>
       <div className="note">
         <strong>Nobody sets the listing price.</strong> For every sale type the listing price is the
@@ -26,7 +26,7 @@ export function SaleSection() {
             </tr>
             <tr>
               <td>Deposits</td>
-              <td>Withdrawable in full at any time before the sale concludes.</td>
+              <td>Can be withdrawn at any time before the sale concludes, for a small fee.</td>
             </tr>
             <tr>
               <td>Distribution</td>
