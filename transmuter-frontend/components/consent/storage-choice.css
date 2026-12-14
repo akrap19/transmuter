@@ -1,5 +1,6 @@
-/* Same floating glass shell as .site-header, pinned to the bottom. */
-.cookie-notice {
+/* Same floating glass shell as .site-header, pinned to the bottom.
+   Class names stay off "cookie" and "consent": EasyList Cookie hides .cookie-notice-bar. */
+.storage-choice {
   position: fixed;
   z-index: 1600;
   left: 50%;
@@ -9,16 +10,16 @@
   color: var(--text);
 }
 
-.cookie-notice:focus {
+.storage-choice:focus {
   outline: none;
 }
 
-.cookie-notice:focus-visible .cookie-notice-bar {
+.storage-choice:focus-visible .storage-choice-bar {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
-.cookie-notice-bar {
+.storage-choice-bar {
   display: flex;
   align-items: center;
   gap: clamp(16px, 2.2vw, 28px);
@@ -33,7 +34,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
 
-.cookie-notice-label {
+.storage-choice-label {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -46,7 +47,7 @@
   text-transform: uppercase;
 }
 
-.cookie-notice-icon {
+.storage-choice-icon {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -55,7 +56,7 @@
   filter: drop-shadow(0 0 10px rgba(229, 182, 84, 0.22));
 }
 
-.cookie-notice-copy {
+.storage-choice-copy {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
@@ -65,23 +66,23 @@
   line-height: 1.45;
 }
 
-.cookie-notice-copy a {
+.storage-choice-copy a {
   color: #d2d0d7;
   text-decoration: underline;
   text-decoration-color: rgba(229, 182, 84, 0.35);
   text-underline-offset: 3px;
 }
 
-.cookie-notice-copy a:hover {
+.storage-choice-copy a:hover {
   color: var(--gold-light);
 }
 
-.cookie-notice-choice {
+.storage-choice-choice {
   color: #75737c;
   white-space: nowrap;
 }
 
-.cookie-notice-actions {
+.storage-choice-actions {
   display: flex;
   flex-shrink: 0;
   flex-wrap: wrap;
@@ -90,7 +91,7 @@
   gap: 10px;
 }
 
-.cookie-notice-bar .nav-cta {
+.storage-choice-bar .nav-cta {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -112,12 +113,12 @@
   transition: box-shadow 0.25s ease;
 }
 
-.cookie-notice-bar .nav-cta:hover {
+.storage-choice-bar .nav-cta:hover {
   color: #09090c;
   box-shadow: 0 10px 34px rgba(229, 182, 84, 0.24);
 }
 
-.cookie-notice-secondary {
+.storage-choice-secondary {
   appearance: none;
   margin: 0;
   padding: 12px 20px;
@@ -138,13 +139,13 @@
     color 0.25s ease;
 }
 
-.cookie-notice-secondary:hover {
+.storage-choice-secondary:hover {
   border-color: rgba(139, 108, 255, 0.32);
   background: rgba(139, 108, 255, 0.06);
   color: #f0eef5;
 }
 
-.cookie-settings-button {
+.storage-choice-reopen {
   margin: 0;
   padding: 0;
   border: 0;
@@ -154,24 +155,24 @@
   cursor: pointer;
 }
 
-.cookie-settings-button:hover {
+.storage-choice-reopen:hover {
   color: var(--gold);
 }
 
 @media (max-width: 1100px) {
-  .cookie-notice-choice {
+  .storage-choice-choice {
     display: block;
     white-space: normal;
   }
 }
 
 @media (max-width: 900px) {
-  .cookie-notice {
+  .storage-choice {
     bottom: 12px;
     width: min(calc(100% - 24px), 1450px);
   }
 
-  .cookie-notice-bar {
+  .storage-choice-bar {
     flex-wrap: wrap;
     align-items: flex-start;
     min-height: 0;
@@ -179,32 +180,32 @@
     border-radius: 24px;
   }
 
-  .cookie-notice-copy {
+  .storage-choice-copy {
     flex-basis: 100%;
     order: 2;
   }
 
-  .cookie-notice-actions {
+  .storage-choice-actions {
     flex-basis: 100%;
     order: 3;
     flex-direction: column;
     align-items: stretch;
   }
 
-  .cookie-notice-bar .nav-cta,
-  .cookie-notice-secondary {
+  .storage-choice-bar .nav-cta,
+  .storage-choice-secondary {
     justify-content: center;
     width: 100%;
   }
 }
 
 @media (max-width: 800px) {
-  .cookie-notice {
+  .storage-choice {
     bottom: 10px;
     width: calc(100% - 20px);
   }
 
-  .cookie-notice-bar {
+  .storage-choice-bar {
     border-radius: 24px;
     background: rgba(7, 7, 11, 0.88);
     border-color: var(--line);

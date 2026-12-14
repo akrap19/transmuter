@@ -12,7 +12,7 @@ import {
   type ConsentChoice,
 } from "@/lib/consent/cookies";
 import { routes } from "@/lib/routes";
-import "./cookie-notice.css";
+import "./storage-choice.css";
 
 export function CookieNotice() {
   const titleId = useId();
@@ -53,28 +53,28 @@ export function CookieNotice() {
     <div
       aria-describedby={`${titleId}-body`}
       aria-labelledby={titleId}
-      className="cookie-notice"
+      className="storage-choice"
       ref={dialogRef}
       role="dialog"
       tabIndex={-1}
     >
-      <div className="cookie-notice-bar">
-        <div className="cookie-notice-label" id={titleId}>
-          <span aria-hidden className="cookie-notice-icon">
+      <div className="storage-choice-bar">
+        <div className="storage-choice-label" id={titleId}>
+          <span aria-hidden className="storage-choice-icon">
             <Cookie size={22} strokeWidth={2} />
           </span>
           <span>Cookies</span>
         </div>
-        <p className="cookie-notice-copy" id={`${titleId}-body`}>
+        <p className="storage-choice-copy" id={`${titleId}-body`}>
           One cookie remembers this choice. Google Analytics stays off until you allow it.{" "}
           <Link href={routes.cookies}>What we store</Link>.
-          {choice ? <span className="cookie-notice-choice"> {consentSummary(choice)}.</span> : null}
+          {choice ? <span className="storage-choice-choice"> {consentSummary(choice)}.</span> : null}
         </p>
-        <div className="cookie-notice-actions">
+        <div className="storage-choice-actions">
           <button className="nav-cta" onClick={() => choose("analytics")} type="button">
             Allow analytics
           </button>
-          <button className="cookie-notice-secondary" onClick={() => choose("necessary")} type="button">
+          <button className="storage-choice-secondary" onClick={() => choose("necessary")} type="button">
             Necessary only
           </button>
         </div>
