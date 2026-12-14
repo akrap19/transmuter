@@ -4,17 +4,30 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
-import { learnMenu } from "@/lib/marketing/nav";
-import { isActivePath } from "@/lib/routes";
+import {
+  learnMenuFooterLinks,
+  learnMenuGroups,
+  learnMenuHubLink,
+} from "@/lib/marketing/nav";
+import { isActivePath, routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const isAnchor = (href: string) => href.includes("#");
+
+function isLearnPath(pathname: string) {
+  return pathname === routes.learn || pathname.startsWith(`${routes.learn}/`);
+}
 
 export function LearnMenu({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const sectionActive = learnMenu.links.some((link) => !isAnchor(link.href) && isActivePath(pathname, link.href));
+  const sectionActive =
+    isLearnPath(pathname) ||
+    learnMenuGroups.some((group) =>
+      group.links.some((link) => !isAnchor(link.href) && isActivePath(pathname, link.href)),
+    ) ||
+    learnMenuFooterLinks.some((link) => isActivePath(pathname, link.href));
 
   useEffect(() => {
     if (!open) return;
@@ -41,32 +54,63 @@ export function LearnMenu({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className={cn("learn-dropdown", open && "is-open")} ref={rootRef}>
-      <button
-        aria-expanded={open}
-        aria-haspopup="menu"
-        className={cn("learn-trigger", sectionActive && "is-current")}
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-      >
-        {learnMenu.label}
-        <ChevronDown aria-hidden className="learn-chevron" size={14} />
-      </button>
-      <div className="learn-menu" role="menu">
-        {learnMenu.links.map((link) => {
-          const current = !isAnchor(link.href) && isActivePath(pathname, link.href);
-
-          return (
-            <Link
-              className={cn("learn-menu-item", current && "is-current")}
-              href={link.href}
-              key={link.href}
-              role="menuitem"
-              onClick={handleNavigate}
-            >
+      <div className="learn-trigger-wrap">
+        <Link
+          className={cn("learn-trigger learn-trigger-link", sectionActive && "is-current")}
+          href={routes.learn}
+          onClick={handleNavigate}
+        >
+          Learn
+        </Link>
+        <button
+          aria-expanded={open}
+          aria-haspopup="menu"
+          aria-label="Learn menu"
+          className="learn-trigger learn-trigger-toggle"
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <ChevronDown aria-hidden className="learn-chevron" size={14} />
+        </button>
+      </div>
+      <div className="learn-menu learn-menu-wide" role="menu">
+        <div className="learn-menu-columns">
+          {learnMenuGroups.map((group) => (
+            <div key={group.label}>
+              <p className="learn-menu-group-label">{group.label}</p>
+              {group.links.map((link) => {
+                const current = !isAnchor(link.href) && isActivePath(pathname, link.href);
+                return (
+                  <Link
+                    className={cn("learn-menu-rich-item", current && "is-current")}
+                    href={link.href}
+                    key={link.href}
+                    role="menuitem"
+                    onClick={handleNavigate}
+                  >
+                    <span>{link.label}</span>
+                    <span>{link.hint}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div className="learn-menu-footer">
+          {learnMenuFooterLinks.map((link) => (
+            <Link href={link.href} key={link.href} onClick={handleNavigate} role="menuitem">
               {link.label}
             </Link>
-          );
-        })}
+          ))}
+          <Link
+            className="learn-menu-everything"
+            href={learnMenuHubLink.href}
+            onClick={handleNavigate}
+            role="menuitem"
+          >
+            {`${learnMenuHubLink.label} →`}
+          </Link>
+        </div>
       </div>
     </div>
   );

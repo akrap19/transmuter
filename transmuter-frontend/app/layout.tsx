@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
-import Script from "next/script";
+import { AnalyticsLoader } from "@/components/consent/analytics-loader";
+import { CookieNotice } from "@/components/consent/cookie-notice";
 import { BrandMotion } from "@/components/brand/brand-motion";
 import { SiteFooter } from "@/components/brand/site-footer";
 import { SiteHeader } from "@/components/brand/site-header";
@@ -12,8 +13,6 @@ import { assetUrl, defaultOgImagePath, siteName, siteUrl, themeColor, twitterSit
 import { siteAllowsIndexing } from "@/lib/seo/indexing";
 import { siteGraph } from "@/lib/seo/json-ld";
 import "./globals.css";
-
-const googleTagId = "G-BMKMCMG0SL";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -72,13 +71,8 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${manrope.variable}`}>
         <JsonLdScript data={siteGraph()} />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} strategy="lazyOnload" />
-        <Script id="google-tag" strategy="lazyOnload">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${googleTagId}');`}
-        </Script>
+        <AnalyticsLoader />
+        <CookieNotice />
         <TooltipProvider>
           <BrandMotion />
           <AppToaster />

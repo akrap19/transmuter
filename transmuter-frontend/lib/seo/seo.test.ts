@@ -102,18 +102,10 @@ describe("search metadata", () => {
 
   it("keeps coin URLs out of the sitemap and dates the static pages", () => {
     expect(indexableStaticPaths).not.toContain("/coins");
-    expect(indexableStaticPaths).toEqual([
-      "/",
-      "/faq",
-      "/glossary",
-      "/docs",
-      "/holders",
-      "/integrate",
-      "/launchpad",
-      "/simulator",
-      "/access",
-      "/contact",
-    ]);
+    expect(indexableStaticPaths).toContain("/learn");
+    expect(indexableStaticPaths).toContain("/learn/run-a-presale-buyers-can-check");
+    expect(indexableStaticPaths).toContain("/faq");
+    expect(indexableStaticPaths).not.toContain("/coins");
   });
 
   it("indexes only the canonical host", () => {

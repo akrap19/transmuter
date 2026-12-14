@@ -1,14 +1,29 @@
 # Transmuter
+> Value recovery infrastructure for tokens on Solana. Tokens launched on Transmuter hold their own basket of reserve assets from the first block, with escrow, pools nobody can pull or drain, and end of life rules set before trading. Contracts are not yet audited; the audit is planned for the first half of 2027, and nothing launches before it.
 
-> Value recovery infrastructure for tokens on Solana. Reserves, escrow and end of life rules are fixed before trading.
+## Start here
+- [Learn](https://www.transmuter.net/learn/): guides, most asked questions, key terms and the full docs
 
-- [Home](https://www.transmuter.net/): Launch a token with an isolated treasury, pools nobody can pull or drain, and end of life rules fixed before trading.
-- [Docs](https://www.transmuter.net/docs/): How reserves, escrow, fees and end of life work.
-- [FAQ](https://www.transmuter.net/faq/): Answers on backing, escrow, governance, fees and audits.
-- [Glossary](https://www.transmuter.net/glossary/): Definitions for EOL token, reserve assets, treasury, pools, redemption value and escrow.
-- [Holders](https://www.transmuter.net/holders/): What a holder can check, vote on and redeem.
-- [Integrate](https://www.transmuter.net/integrate/): How another launch platform uses the same infrastructure.
+## Guides
+- [How do I run a token presale buyers can check?](https://www.transmuter.net/learn/run-a-presale-buyers-can-check/)
+- [How should team tokens vest at a token launch?](https://www.transmuter.net/learn/team-token-vesting/)
+- [Can the team pull the liquidity after a token launches?](https://www.transmuter.net/learn/can-launch-liquidity-be-pulled/)
+- [How do I launch a Solana token with reserves behind it?](https://www.transmuter.net/learn/launch-a-solana-token-with-reserves/)
+- [What happens to a token when the team stops building?](https://www.transmuter.net/learn/what-happens-when-a-token-project-ends/)
+- [Escrow or vesting: what does each protect?](https://www.transmuter.net/learn/escrow-vs-vesting/)
+- [Locked liquidity, burned LP or pools nobody can pull](https://www.transmuter.net/learn/locked-liquidity-vs-pools-nobody-can-pull/)
+
+## Reference
+- [How Transmuter works](https://www.transmuter.net/docs/): reserves, escrow, fees, Mint to Scale, end of life, governance
+- [FAQ](https://www.transmuter.net/faq/)
+- [Glossary](https://www.transmuter.net/glossary/)
+- [For holders](https://www.transmuter.net/holders/)
+
+## For launch platforms
+- [Integrate](https://www.transmuter.net/integrate/)
+
+## App
 - [Launchpad](https://www.transmuter.net/launchpad/): Create an EOL token.
 - [Simulator](https://www.transmuter.net/simulator/): See what holders could redeem at each point in a token's life.
-- [Access](https://www.transmuter.net/access/): The MVP beta is open to everyone.
+- [Access](https://www.transmuter.net/access/): Beta testing.
 - [Contact](https://www.transmuter.net/contact/): Write to the team at info@transmuter.net.

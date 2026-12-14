@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomeClose, HomeEntry, HomeFaq } from "@/components/brand/home/home-close";
+import { HomeClose, HomeEntry, HomeFaq, HomeGuides } from "@/components/brand/home/home-close";
 import { HomeHero } from "@/components/brand/home/home-hero";
 import { HomeWaterfall } from "@/components/brand/home/home-waterfall";
 import { LifecycleChart } from "@/components/brand/home/lifecycle-chart";
@@ -32,6 +32,7 @@ export function HomePage() {
       <HomeWaterfall />
       <ReserveStack />
       <HomeEntry />
+      <HomeGuides />
       <HomeFaq />
       <HomeClose />
     </main>

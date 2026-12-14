@@ -1,3 +1,4 @@
+import { learnIndexPaths } from "@/lib/marketing/nav";
 import { externalLinks, teamEmail } from "@/lib/routes";
 
 /** Canonical production host (SEO pack). Override for previews via env if needed. */
@@ -51,15 +52,4 @@ export function organizationNode() {
 }
 
 /** Public URLs in the sitemap. App routes (/coins, /my-coins, /portfolio) stay out. */
-export const indexableStaticPaths = [
-  "/",
-  "/faq",
-  "/glossary",
-  "/docs",
-  "/holders",
-  "/integrate",
-  "/launchpad",
-  "/simulator",
-  "/access",
-  "/contact",
-] as const;
+export const indexableStaticPaths = ["/", ...learnIndexPaths, "/faq", "/glossary", "/docs", "/holders", "/integrate", "/launchpad", "/simulator", "/access", "/contact", "/cookies"] as const;

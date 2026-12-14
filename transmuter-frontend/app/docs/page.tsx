@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/app/brand/docs.css";
 import { DocsContent } from "@/app/docs/docs-content";
+import { PageBreadcrumbs } from "@/components/brand/page-breadcrumbs";
 import { DocsMobileNav } from "@/app/docs/docs-mobile-nav";
 import { DocsSidebar } from "@/app/docs/docs-sidebar";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
@@ -33,6 +34,13 @@ export default function DocsPage() {
         })}
       />
       <section className="subhero section-shell docs-hero">
+        <PageBreadcrumbs
+          items={[
+            { name: "Home", path: routes.home },
+            { name: "Learn", path: routes.learn },
+            { name: "Docs" },
+          ]}
+        />
         <p className="eyebrow">DOCUMENTATION</p>
         <h1>{docsHeadline}</h1>
         <p className="lede">

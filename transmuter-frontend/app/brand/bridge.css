@@ -109,6 +109,12 @@ header.site-header .site-nav button.nav-cta.wallet-connect:hover {
 	display: inline-flex;
 }
 
+.learn-trigger-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+
 .learn-trigger {
 	display: inline-flex;
 	align-items: center;
@@ -124,6 +130,14 @@ header.site-header .site-nav button.nav-cta.wallet-connect:hover {
 	line-height: 1;
 	cursor: pointer;
 	transition: color 0.2s ease;
+}
+
+.learn-trigger-link {
+	text-decoration: none;
+}
+
+.learn-trigger-toggle {
+	padding-right: 2px;
 }
 
 .learn-dropdown:hover .learn-trigger,
@@ -248,9 +262,14 @@ header.site-header .site-nav button.nav-cta.wallet-connect:hover {
 		flex-direction: column;
 	}
 
-	header.site-header nav.site-nav .learn-trigger {
+	header.site-header nav.site-nav .learn-trigger-wrap {
 		justify-content: space-between;
+		width: 100%;
 		padding: 8px 10px;
+	}
+
+	header.site-header nav.site-nav .learn-trigger-toggle {
+		margin-left: auto;
 	}
 
 	/* In the mobile drawer the menu expands inline (tap to toggle) instead of

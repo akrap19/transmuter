@@ -12,7 +12,13 @@ export const routes = {
   glossary: "/glossary",
   holders: "/holders",
   integrate: "/integrate",
+  learn: "/learn",
+  cookies: "/cookies",
 } as const;
+
+export function learnGuidePath(slug: string) {
+  return `${routes.learn}/${slug}` as const;
+}
 
 export function coinPath(mint: string) {
   return `${routes.coins}/${mint}` as const;

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { faqQuestionId } from "@/lib/marketing/faq-anchors";
 import type { LinkedFaqItem, TextPart } from "@/lib/marketing/glossary-linkify";
 
 type FaqListProps = {
@@ -24,7 +25,7 @@ export function FaqList({ items }: FaqListProps) {
         const isOpen = open.includes(index);
 
         return (
-          <article className={cn("faq-item", isOpen && "open")} key={item.question}>
+          <article className={cn("faq-item", isOpen && "open")} id={faqQuestionId(item.question)} key={item.question}>
             <h3 className="faq-heading">
               <button
                 aria-expanded={isOpen}
