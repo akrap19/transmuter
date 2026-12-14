@@ -1,12 +1,12 @@
 "use client";
 
 import { OPEN_COOKIE_SETTINGS } from "@/lib/consent/cookies";
-import "./cookie-notice.css";
+import "./storage-choice.css";
 
 export function CookieSettingsButton() {
   return (
     <button
-      className="cookie-settings-button"
+      className="storage-choice-reopen"
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
       type="button"
     >
