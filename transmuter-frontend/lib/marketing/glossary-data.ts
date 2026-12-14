@@ -13,7 +13,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     "id": "reserve-assets",
     "title": "Reserve assets",
-    "body": "The basket backing one token: 1 to 5 of BTC, SOL and USDC, picked by the creator at launch. Each token holds its own basket."
+    "body": "The basket the creator picks for one token: one to five assets; at launch the choice is BTC, SOL and USDC. Each token holds its own basket."
   },
   {
     "id": "treasury",

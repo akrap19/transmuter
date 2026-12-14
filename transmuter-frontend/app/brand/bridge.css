@@ -42,6 +42,7 @@ body {
 
 header.site-header {
 	position: fixed;
+	z-index: 120;
 }
 
 header.site-header .site-nav a.is-current {
@@ -159,10 +160,12 @@ header.site-header .site-nav button.nav-cta.wallet-connect:hover {
 	transform: rotate(180deg);
 }
 
-/* Dropdown panel, centered under the Learn tab. */
+/* Dropdown panel. Centered under the trigger, then nudged by JS only as much
+   as it takes to stay fully on screen (never slammed to the far left). */
 .learn-menu {
 	position: absolute;
 	left: 50%;
+	right: auto;
 	top: calc(100% + 10px);
 	z-index: 120;
 	display: flex;
@@ -178,7 +181,7 @@ header.site-header .site-nav button.nav-cta.wallet-connect:hover {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
-	transform: translate(-50%, 8px);
+	transform: translate(calc(-50% + var(--learn-menu-nudge, 0px)), 8px);
 	transition:
 		opacity 0.16s ease,
 		transform 0.16s ease,
@@ -201,7 +204,7 @@ header.site-header .site-nav button.nav-cta.wallet-connect:hover {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
-	transform: translate(-50%, 0);
+	transform: translate(calc(-50% + var(--learn-menu-nudge, 0px)), 0);
 }
 
 .learn-menu-item {
@@ -260,33 +263,146 @@ header.site-header .site-nav button.nav-cta.wallet-connect:hover {
 	header.site-header nav.site-nav .learn-dropdown {
 		width: 100%;
 		flex-direction: column;
+		align-items: stretch;
 	}
 
+	/* The whole "Learn ^" row is the toggle, same rhythm as the other links. */
 	header.site-header nav.site-nav .learn-trigger-wrap {
-		justify-content: space-between;
+		justify-content: center;
+		align-items: center;
 		width: 100%;
+		gap: 6px;
 		padding: 8px 10px;
+		line-height: inherit;
+		cursor: pointer;
+	}
+
+	header.site-header nav.site-nav .learn-dropdown a.learn-trigger-link {
+		padding: 0;
+	}
+
+	header.site-header nav.site-nav .learn-trigger {
+		font-size: inherit;
+		line-height: inherit;
+		color: inherit;
+	}
+
+	header.site-header nav.site-nav .learn-dropdown.is-open .learn-trigger {
+		color: var(--text);
 	}
 
 	header.site-header nav.site-nav .learn-trigger-toggle {
-		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		/* Roomy tap target without changing the visual gap. */
+		margin: -8px -6px;
+		padding: 8px 6px;
+		line-height: 1;
 	}
 
-	/* In the mobile drawer the menu expands inline (tap to toggle) instead of
-	   floating, so it never overlaps the CTA and wallet below it. */
+	/* An inset, clearly-nested section rather than more top-level rows. */
 	header.site-header nav.site-nav .learn-menu {
 		position: static;
+		right: auto;
 		left: auto;
 		display: none;
+		flex-direction: column;
 		width: 100%;
 		min-width: 0;
-		margin-top: 4px;
-		padding: 4px;
-		border-radius: 6px;
-		background: rgba(255, 255, 255, 0.03);
+		max-width: none;
+		margin: 2px 0 6px;
+		padding: 6px 10px 12px;
+		border: 0;
+		border-radius: 16px;
+		background: rgba(255, 255, 255, 0.028);
+		text-align: center;
 		backdrop-filter: none;
-		box-shadow: none;
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 		transform: none;
+	}
+
+	header.site-header nav.site-nav .learn-menu-columns {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	header.site-header nav.site-nav .learn-menu-group-label {
+		margin: 14px 0 6px;
+		padding: 0;
+		color: var(--gold);
+		font-size: 10px;
+		letter-spacing: 0.18em;
+		text-align: center;
+		text-transform: uppercase;
+	}
+
+	header.site-header nav.site-nav .learn-menu-rich-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 3px;
+		padding: 9px 12px;
+		border-radius: 10px;
+		background: transparent;
+		color: inherit;
+		text-align: center;
+		text-transform: none;
+	}
+
+	header.site-header nav.site-nav .learn-menu-rich-item span:first-child {
+		color: var(--text);
+		font-size: 15px;
+		letter-spacing: 0;
+		line-height: 1.2;
+		text-transform: none;
+	}
+
+	header.site-header nav.site-nav .learn-menu-rich-item span:last-child {
+		display: block;
+		max-width: 20rem;
+		color: #8d8a93;
+		font-size: 12.5px;
+		letter-spacing: 0;
+		line-height: 1.4;
+		text-transform: none;
+	}
+
+	header.site-header nav.site-nav .learn-menu .learn-menu-rich-item:hover,
+	header.site-header nav.site-nav .learn-menu .learn-menu-rich-item:focus-visible {
+		background: rgba(240, 194, 75, 0.06);
+	}
+
+	header.site-header nav.site-nav .learn-menu .learn-menu-rich-item:hover span:first-child,
+	header.site-header nav.site-nav .learn-menu .learn-menu-rich-item:focus-visible span:first-child {
+		color: var(--gold-light);
+	}
+
+	header.site-header nav.site-nav .learn-menu-footer {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 2px 20px;
+		margin-top: 12px;
+		padding-top: 12px;
+		border-top: 1px solid rgba(255, 255, 255, 0.06);
+	}
+
+	header.site-header nav.site-nav .learn-menu-footer a {
+		padding: 8px 6px;
+		color: var(--tm-steel);
+		font-size: 13.5px;
+		letter-spacing: 0;
+		line-height: 1.2;
+		text-align: center;
+		text-transform: none;
+	}
+
+	header.site-header nav.site-nav .learn-menu-footer .learn-menu-everything {
+		flex-basis: 100%;
+		margin-left: 0;
+		color: var(--gold-light);
 	}
 
 	header.site-header nav.site-nav .learn-dropdown.is-open .learn-menu {
@@ -472,8 +588,13 @@ header.site-header .wallet-user-menu {
 		right: 0 !important;
 		top: calc(100% + 8px);
 		box-sizing: border-box;
-		width: min(18.75rem, 72vw) !important;
-		max-width: 18.75rem !important;
+		width: min(26rem, calc(100vw - 16px)) !important;
+		max-width: calc(100vw - 16px) !important;
+		max-height: calc(100dvh - 84px);
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
 		padding: 14px;
 		display: flex;
 		flex-direction: column;
@@ -481,8 +602,8 @@ header.site-header .wallet-user-menu {
 		gap: 4px;
 		border: 1px solid rgba(255, 255, 255, 0.07);
 		border-radius: 24px;
-		background: rgba(7, 7, 11, 0.92);
-		backdrop-filter: blur(22px) saturate(125%);
+		background: #07070b;
+		backdrop-filter: none;
 		box-shadow:
 			0 16px 48px rgba(0, 0, 0, 0.16),
 			inset 0 1px 0 rgba(255, 255, 255, 0.025);

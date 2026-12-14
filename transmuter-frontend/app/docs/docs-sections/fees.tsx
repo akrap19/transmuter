@@ -170,9 +170,6 @@ export function FeesSection() {
         reserves. On the DAO token itself, the rest stays with its own holders, so its end of life fee is
         Transmuter&apos;s 0.20% only.
       </p>
-      <p>
-        Unwinding the positions also costs roughly 0.5% in market slippage, which no instruction collects.
-      </p>
       <h3 id="staking-fee">Staking</h3>
       <p>
         <strong>Free in both directions.</strong> Voting weight lives in the staking contract, and a fee

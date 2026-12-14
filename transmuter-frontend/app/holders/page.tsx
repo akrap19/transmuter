@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GlossaryLink } from "@/components/brand/glossary-link";
-import { PageBreadcrumbs } from "@/components/brand/page-breadcrumbs";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { marketingPageGraph } from "@/lib/seo/json-ld";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
@@ -52,13 +51,6 @@ export default function HoldersPage() {
         })}
       />
       <section className="subhero section-shell">
-        <PageBreadcrumbs
-          items={[
-            { name: "Home", path: routes.home },
-            { name: "Learn", path: routes.learn },
-            { name: "Holders" },
-          ]}
-        />
         <p className="eyebrow">FOR HOLDERS</p>
         <h1>What stands behind the token you hold.</h1>
         <p>

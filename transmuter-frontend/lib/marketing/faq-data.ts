@@ -110,29 +110,29 @@ export const faqGroups: FaqGroup[] = [
       {
         "question": "Can I run a presale on Transmuter?",
         "answers": [
-          "Yes. The rules of the sale sit in the contract. Buyers deposit USDC, deposits are final once the sale closes, and if a check fails at finalisation, the launch voids and every depositor gets their USDC back. Unsold sale tokens burn. After a 10-minute public countdown, the pools are seeded and claims open in one step.",
+          "Yes. The rules of the sale sit in the contract. Buyers deposit USDC. Deposits can be withdrawn at any time until the sale closes, for a small fee. Deposits are final once the sale closes, and if a check fails at finalisation, the launch voids and every depositor gets their USDC back. Unsold sale tokens burn. After a 10-minute public countdown, the pools are seeded and claims open in one step.",
           "[How to run a presale buyers can check](/learn/run-a-presale-buyers-can-check/)"
         ]
       },
       {
         "question": "Can the team dump their tokens at listing?",
         "answers": [
-          "No. The team can hold at most 30% of supply, always vested, and nothing is released at listing. A cliff releases what has built up by then, and the schedule cannot be changed after launch. If the project reaches end of life, unvested team tokens burn.",
+          "No. The team can hold at most 30% of supply, always vested, and nothing is released at listing. Investors are under the same rules: at most 30%, always vested, nothing at listing. A cliff releases what has built up by then, and the schedule cannot be changed after launch. If the project reaches end of life, unvested team tokens burn.",
           "[How team tokens vest](/learn/team-token-vesting/)"
         ]
       },
       {
         "question": "Can liquidity be pulled after launch?",
         "answers": [
-          "No. Nobody can pull or drain a token's pools, including the creator and Transmuter. The pools take at least 10% of supply at launch and unwind only at end of life, when their cash is paid out to holders.",
+          "No. Nobody can pull or drain a token's pools, including the creator and Transmuter. The pools take at least 10% of supply at launch. A redemption takes only the redeemer's own share; the pools unwind in full only at end of life.",
           "[Can launch liquidity be pulled?](/learn/can-launch-liquidity-be-pulled/)"
         ]
       },
       {
         "question": "How can buyers tell a team will not rug pull?",
         "answers": [
-          "They can read what the contract prevents. No instruction lets the creator or Transmuter take the treasury, nobody can pull or drain the pools, and team tokens are always vested with nothing released at listing. Any holder can redeem at any time for a share of the reserves. The reserves program can be upgraded so bugs can be fixed. For now that takes Transmuter's 3-of-5 multisig, with its own signers; later it will take Transmuter plus the DAO council or the DAO's holders.",
-          "[What holders can check](/holders/)"
+          "They can read what the contract prevents. The team cannot take the treasury: no instruction lets the creator or Transmuter take it. If the project has an escrow, it releases on a schedule fixed before launch, at most half can be released at finalisation, and holders can halt, resume or advance it. If a check fails at finalisation, the launch voids and every depositor gets their USDC back. Nobody can pull or drain the pools, and team and investor tokens are always vested, with nothing released at listing. Any holder can redeem at any time for a share of the reserves.",
+          "[What should a token buyer check before buying?](/learn/what-to-check-before-buying-a-token/)"
         ]
       },
       {

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { PageBreadcrumbs } from "@/components/brand/page-breadcrumbs";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
-import { routes } from "@/lib/routes";
 import { glossaryTerms } from "@/lib/marketing/glossary-data";
 import { glossaryPageGraph } from "@/lib/seo/json-ld";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
@@ -23,13 +21,6 @@ export default function GlossaryPage() {
     <main>
       <JsonLdScript data={glossaryPageGraph({ name: glossaryTitle, description: glossaryDescription }, glossaryTerms)} />
       <section className="subhero section-shell">
-        <PageBreadcrumbs
-          items={[
-            { name: "Home", path: routes.home },
-            { name: "Learn", path: routes.learn },
-            { name: "Glossary" },
-          ]}
-        />
         <p className="eyebrow">GLOSSARY</p>
         <h1>Glossary</h1>
         <p>One noun per object. Definitions used across the site, docs and app.</p>

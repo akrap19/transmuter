@@ -5,9 +5,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { LearnMenu } from "@/components/brand/learn-menu";
-import { headerPrimaryLinks } from "@/lib/marketing/nav";
+import { headerPrimaryLinks, type SiteLink } from "@/lib/marketing/nav";
 import { isActivePath, routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+
+function HeaderLinks({
+  links,
+  pathname,
+  onNavigate,
+}: {
+  links: SiteLink[];
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  return links.map((link) => {
+    const current = !link.href.includes("#") && isActivePath(pathname, link.href);
+
+    return (
+      <Link className={cn(current && "is-current")} href={link.href} key={link.href} onClick={onNavigate}>
+        {link.label}
+      </Link>
+    );
+  });
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -49,16 +69,8 @@ export function SiteHeader() {
         <span />
       </button>
       <nav className={cn("site-nav", open && "open")} data-nav="">
-        {headerPrimaryLinks.map((link) => {
-          const current = !link.href.includes("#") && isActivePath(pathname, link.href);
-
-          return (
-            <Link className={cn(current && "is-current")} href={link.href} key={link.href} onClick={() => setOpen(false)}>
-              {link.label}
-            </Link>
-          );
-        })}
-        <LearnMenu onNavigate={() => setOpen(false)} />
+        <HeaderLinks links={headerPrimaryLinks} pathname={pathname} onNavigate={() => setOpen(false)} />
+        <LearnMenu drawerOpen={open} onNavigate={() => setOpen(false)} />
         <div className="nav-wallet-slot" id="wallet-slot" />
         <Link className="nav-cta" href={routes.access} onClick={() => setOpen(false)}>
           Beta testing

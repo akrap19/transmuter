@@ -254,8 +254,13 @@
 }
 
 .learn-menu-wide {
-	min-width: min(92vw, 560px);
+	width: min(560px, calc(100vw - 32px));
+	max-width: calc(100vw - 32px);
 	padding: 14px 16px 12px;
+}
+
+.learn-page .learn-audience-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .learn-menu-columns {
@@ -336,7 +341,8 @@
 
 @media (max-width: 1080px) {
 	.learn-lifecycle-grid,
-	.learn-ref-grid {
+	.learn-ref-grid,
+	.learn-page .learn-audience-grid {
 		grid-template-columns: 1fr 1fr;
 	}
 }
@@ -344,7 +350,8 @@
 @media (max-width: 760px) {
 	.learn-lifecycle-grid,
 	.learn-ref-grid,
-	.learn-menu-columns {
+	.learn-menu-columns,
+	.learn-page .learn-audience-grid {
 		grid-template-columns: 1fr;
 	}
 

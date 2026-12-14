@@ -85,14 +85,20 @@ The DAO can cancel a passed end of life. Transmuter's 3-of-5 multisig can stop o
 ## What happens when it executes
 
 1. Unvested team tokens burn. Investor tokens never burn, and unsold sale tokens already burned at finalisation.
-2. Unspent escrow comes back as USDC. It is never taxed and not converted into reserve assets.
-3. The pools unwind.
+2. Unspent escrow is paid to holders in USDC. It is never taxed and not converted into reserve assets.
+3. The pools unwind. They are withdrawn, not sold.
 4. The end-of-life fee is taken.
 5. What is left is paid out to holders in the reserve assets.
 
+The payout is in kind, so holders bear no slippage at end of life.
+
 The end-of-life fee is the highest transfer fee in the 12 months before the vote passed, and redemptions after the vote use the same rate. Every launch feeds the DAO token: 0.10% of every transfer buys it and burns it, and a project that ends sends the rest of its end-of-life fee there.
 
-## What a founder decides at launch
+## If you hold the token
+
+You do not have to wait for an end of life: you can redeem on any day. If one is proposed, holders vote on it. When it executes, you receive your share in the reserve assets, and your share of any unspent escrow in USDC.
+
+## If you are launching
 
 All of these rules are set before trading starts. A founder who launches on Transmuter tells buyers, in the contract, what happens if the project does not work out. Buyers can check the contract instead of taking your word.
 
@@ -100,6 +106,7 @@ All of these rules are set before trading starts. A founder who launches on Tran
 
 - [How should team tokens vest at a token launch?](/learn/team-token-vesting/)
 - [Escrow or vesting: what does each protect?](/learn/escrow-vs-vesting/)
+- [What should a token buyer check before buying?](/learn/what-to-check-before-buying-a-token/)
 - [For holders](/holders/)
 - [End of life, in the docs](/docs/#end-of-life)
 

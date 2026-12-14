@@ -28,7 +28,7 @@ export const learnGuides: LearnGuideMeta[] = [
     title: "Can the team pull the liquidity after a token launches?",
     pageTitle: "Can launch liquidity be pulled after a token launches?",
     description:
-      "Nobody can pull or drain a token's pools. They unwind only at end of life, when their cash is paid out to holders.",
+      "On Transmuter, nobody can pull or drain a token's pools. A redemption takes only the redeemer's share; the pools unwind in full only at end of life.",
     breadcrumbLabel: "Liquidity",
   },
   {
@@ -36,7 +36,7 @@ export const learnGuides: LearnGuideMeta[] = [
     title: "How do I launch a Solana token with reserves behind it?",
     pageTitle: "How to launch a Solana token with reserves behind it",
     description:
-      "Each token holds its own basket from the first block, with sale rules, escrow and end of life fixed before trading.",
+      "Launch free on Transmuter: pick a basket of reserve assets from BTC, SOL and USDC, and the token holds its own reserves from the first block.",
     breadcrumbLabel: "Reserves launch",
   },
   {
@@ -62,6 +62,14 @@ export const learnGuides: LearnGuideMeta[] = [
     description:
       "Locks expire and burns leave liquidity ownerless. Transmuter pools cannot be pulled and count toward redemption.",
     breadcrumbLabel: "Pools vs locked LP",
+  },
+  {
+    slug: "what-to-check-before-buying-a-token",
+    title: "What should a token buyer check before buying?",
+    pageTitle: "What to check before buying a token",
+    description:
+      "Before you buy a token, check what backs it, whether you can get out, who holds the supply, where the raise goes and who can change the contract.",
+    breadcrumbLabel: "Before you buy",
   },
 ];
 

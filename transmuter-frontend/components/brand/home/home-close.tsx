@@ -48,12 +48,12 @@ const homeGuides = [
     href: learnGuidePath("run-a-presale-buyers-can-check"),
   },
   {
-    title: "How should team tokens vest at a token launch?",
-    href: learnGuidePath("team-token-vesting"),
-  },
-  {
     title: "Can the team pull the liquidity after a token launches?",
     href: learnGuidePath("can-launch-liquidity-be-pulled"),
+  },
+  {
+    title: "What should a token buyer check before buying?",
+    href: learnGuidePath("what-to-check-before-buying-a-token"),
   },
 ] as const;
 

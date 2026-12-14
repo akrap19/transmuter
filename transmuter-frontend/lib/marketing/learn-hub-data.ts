@@ -26,7 +26,7 @@ export const lifecycleSteps = [
   {
     step: "04",
     title: "End of life",
-    body: "After a 30-day vote and a 48-hour wait, unvested team tokens burn, unspent escrow comes back as USDC, the pools unwind, and what is left is paid out in the reserve assets.",
+    body: "After about a month of the price sitting near redemption value, a 30-day vote and a 48-hour wait, unvested team tokens burn, unspent escrow is paid to holders in USDC, the pools unwind, and what is left is paid out in the reserve assets.",
     docsHref: `${routes.docs}#end-of-life`,
   },
 ] as const;
@@ -39,6 +39,12 @@ export const learnAudienceCards = [
     cta: "Docs",
   },
   {
+    title: "Buying a token?",
+    body: "What to check before you buy.",
+    href: learnGuidePath("what-to-check-before-buying-a-token"),
+    cta: "Before you buy",
+  },
+  {
     title: "Holding a token?",
     body: "What stands behind it and what you can redeem.",
     href: routes.holders,
@@ -46,13 +52,18 @@ export const learnAudienceCards = [
   },
   {
     title: "Running a launchpad?",
-    body: "Add these rails beneath your own product.",
+    body: "Run Transmuter's infrastructure under your own launchpad.",
     href: routes.integrate,
     cta: "Integrate",
   },
 ] as const;
 
-export const learnHubGuides = [...learnGuides].reverse();
+const buyerGuideSlug = "what-to-check-before-buying-a-token";
+
+export const learnHubGuides = [
+  ...learnGuides.filter((guide) => guide.slug !== buyerGuideSlug).reverse(),
+  ...learnGuides.filter((guide) => guide.slug === buyerGuideSlug),
+];
 
 const faqFlat = faqGroups.flatMap((group) => group.items);
 

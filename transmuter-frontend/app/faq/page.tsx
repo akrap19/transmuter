@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { FaqList } from "@/components/brand/faq-list";
-import { PageBreadcrumbs } from "@/components/brand/page-breadcrumbs";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { faqGroups } from "@/lib/marketing/faq-data";
 import { linkFaqGroups } from "@/lib/marketing/glossary-linkify";
 import { faqPageGraph, marketingPageGraph } from "@/lib/seo/json-ld";
-import { routes } from "@/lib/routes";
 import { marketingPageMetadata } from "@/lib/seo/page-metadata";
 
 const faqTitle = "Transmuter FAQ: reserves, escrow, governance and end of life";
@@ -37,13 +35,6 @@ export default function FaqPage() {
       />
       <JsonLdScript data={faqPageGraph(faqGroups)} />
       <section className="subhero section-shell">
-        <PageBreadcrumbs
-          items={[
-            { name: "Home", path: routes.home },
-            { name: "Learn", path: routes.learn },
-            { name: "FAQ" },
-          ]}
-        />
         <p className="eyebrow">FAQ</p>
         <h1>Questions, answered directly.</h1>
         <p>Mechanics, control, cost, governance and end of life.</p>

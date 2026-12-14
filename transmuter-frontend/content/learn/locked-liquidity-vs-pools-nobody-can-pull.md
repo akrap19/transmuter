@@ -53,18 +53,18 @@
 
 *Last updated: [date] · Transmuter team*
 
-A lock keeps liquidity in place until a set date, and then it can be withdrawn. Burning LP tokens keeps it in place for good, but it then belongs to nobody and nothing comes back to holders. On Transmuter, nobody can pull or drain a token's pools, and at end of life they unwind and are paid out to holders.
+A lock keeps liquidity in place until a set date, and then it can be withdrawn. Burning LP tokens keeps it in place for good, but it then belongs to nobody and nothing comes back to holders. On Transmuter, nobody can pull or drain a token's pools. A redemption takes only the redeemer's own share; the pools unwind in full only at end of life, when they are paid out to holders.
 
 ## Side by side
 
 | | Locked LP | Burned LP | Transmuter pools |
 |---|---|---|---|
 | Can the team withdraw it? | Not until the lock ends | No | No |
-| How long it holds | Until the lock date | Permanently | Until end of life |
+| How long it holds | Until the lock date | Permanently | In full until end of life; a redemption takes only the redeemer's share |
 | Who owns it | Whoever holds the LP tokens | Nobody | The token's holders; the contract manages the pools |
 | Counts toward what holders can redeem | No | No | Yes, the pools' cash is part of the reserves |
 | Grows after launch | Only if someone adds to it | Only if someone adds to it | 0.15% of every transfer, and up to half of each Mint to Scale |
-| If the project ends | Can be withdrawn by the LP holder once the lock ends | Stays in the pool | Unwinds and is paid out to holders |
+| If the project ends | Can be withdrawn by the LP holder once the lock ends | Stays in the pool | Withdrawn, not sold, and paid out to holders in kind |
 
 *Developer note: the first column holds row labels, not headings.*
 
@@ -78,7 +78,7 @@ Burning sends the LP tokens to an address nobody controls. The liquidity can nev
 
 ## Pools nobody can pull
 
-Every Transmuter token has a SOL pool and a stablecoin pool, which take at least 10% of supply at launch. No instruction lets the creator or Transmuter pull or drain them. Their cash counts toward redemption, so a holder who redeems receives a share of it. At end of life, the pools unwind and their cash is paid out with the rest of the reserves, after the end-of-life fee.
+Every Transmuter token has a SOL pool and a stablecoin pool, which take at least 10% of supply at launch. No instruction lets the creator or Transmuter pull or drain them. Their cash counts toward redemption, so a holder who redeems receives a share of it; a redemption takes only the redeemer's own share. At end of life, the pools unwind in full: they are withdrawn, not sold, and paid out in kind with the rest of the reserves, after the end-of-life fee.
 
 The reserves program can be upgraded so bugs can be fixed. For now that takes Transmuter's 3-of-5 multisig, with its own signers; later it will take Transmuter plus the DAO council or the DAO's holders. [Governance in the docs](/docs/#governance)
 

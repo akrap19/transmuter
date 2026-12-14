@@ -63,7 +63,7 @@ Transmuter is value recovery infrastructure for tokens on Solana. It puts those 
 
 ## What you set before the sale opens
 
-- **The reserve basket.** One to five of BTC, SOL and USDC, with three to four recommended. The token holds its own basket and shares no reserve with any other token.
+- **The reserve basket.** One to five assets; at launch the choice is BTC, SOL and USDC. Three to four are recommended. The token holds its own basket and shares no reserve with any other token.
 - **The transfer fee.** Between 0.60% and 2.00% on every transfer.
 - **The supply split.** The public sale is at least 25% of supply and the pools at least 10%. The team holds at most 30% and investors at most 30%, and both are always vested.
 - **The raise and the escrow.** The total you raise, and how much of it goes to an escrow for development, if you set one.
@@ -78,9 +78,9 @@ Transmuter is value recovery infrastructure for tokens on Solana. It puts those 
 
 ## How the sale runs
 
-1. **Deposits.** Buyers deposit USDC during the sale.
+1. **Deposits.** Buyers deposit USDC during the sale. Deposits can be withdrawn at any time until the sale closes, for a small fee.
 2. **Close.** Once the sale closes, deposits are final.
-3. **Finalisation.** The contract checks the launch: the pools at least 10% of market cap at listing, the treasury at least 8%, and backing at least 18% combined. If a check fails, the launch voids and every depositor gets their USDC back.
+3. **Finalisation.** The contract checks the launch: the pools at least 10% of market cap at listing, the treasury at least 8%, and backing at least 18% combined. If a check fails, the launch voids and every depositor gets their USDC back. The same checks apply to every launch, memecoins included.
 4. **Countdown.** A 10-minute public countdown starts.
 5. **Launch.** The pools are seeded and claims open in one step. The escrow is funded, and unsold sale tokens burn.
 
@@ -116,6 +116,7 @@ Launching is free. The transfer fee is 0.60% to 2.00%, and holders can vote to c
 - [How should team tokens vest at a token launch?](/learn/team-token-vesting/)
 - [Escrow or vesting: what does each protect?](/learn/escrow-vs-vesting/)
 - [Can the team pull the liquidity after a token launches?](/learn/can-launch-liquidity-be-pulled/)
+- [What should a token buyer check before buying?](/learn/what-to-check-before-buying-a-token/)
 - [The public sale, in the docs](/docs/#the-public-sale)
 
 ---

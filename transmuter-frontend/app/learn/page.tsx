@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, Rocket, Tag } from "lucide-react";
-import { PageBreadcrumbs } from "@/components/brand/page-breadcrumbs";
+import { FileText, Rocket, Search, Tag } from "lucide-react";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 import {
   learnAudienceCards,
@@ -26,19 +25,13 @@ export const metadata: Metadata = marketingPageMetadata({
   absoluteTitle: true,
 });
 
-const audienceIcons = [Tag, FileText, Rocket] as const;
+const audienceIcons = [Tag, Search, FileText, Rocket] as const;
 
 export default function LearnPage() {
   return (
     <main className="learn-page">
       <JsonLdScript data={learnHubPageGraph({ name: learnTitle, description: learnDescription })} />
       <section className="subhero section-shell learn-hero">
-        <PageBreadcrumbs
-          items={[
-            { name: "Home", path: routes.home },
-            { name: "Learn" },
-          ]}
-        />
         <p className="eyebrow">LEARN</p>
         <h1>Everything to know before you launch.</h1>
         <p>
