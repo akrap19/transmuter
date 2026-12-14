@@ -9,6 +9,7 @@
 @import "./brand/lifecycle-chart-v2.css";
 @import "./brand/rebrand-v29.css";
 @import "./brand/bridge.css";
+@import "./brand/learn.css";
 
 @custom-variant dark (&:is(.dark *));
 

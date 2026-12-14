@@ -72,6 +72,28 @@ export function glossaryHref(id: string): string {
 }
 
 /** Link the first unused glossary phrase in `text`, then the rest. */
+const markdownLinkPattern = /\[([^\]]+)\]\((\/[^)]+)\)/g;
+
+function splitMarkdownPathLinks(text: string, usedIds: Set<string>): TextPart[] {
+  const parts: TextPart[] = [];
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(markdownLinkPattern)) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      parts.push(...splitGlossaryLinks(text.slice(lastIndex, index), usedIds));
+    }
+    parts.push({ text: match[1], href: match[2] });
+    lastIndex = index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(...splitGlossaryLinks(text.slice(lastIndex), usedIds));
+  }
+
+  return parts.filter((part) => part.text.length > 0);
+}
+
 export function splitGlossaryLinks(text: string, usedIds: Set<string>): TextPart[] {
   if (!text) return []
 
@@ -106,7 +128,7 @@ export function linkFaqGroups(groups: FaqGroup[]): LinkedFaqGroup[] {
       question: item.question,
       answers: item.answers.map((text) => ({
         text,
-        parts: splitGlossaryLinks(text, usedIds),
+        parts: splitMarkdownPathLinks(text, usedIds),
       })),
     })),
   }))

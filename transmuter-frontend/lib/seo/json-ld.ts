@@ -92,8 +92,65 @@ export function docsPageGraph(input: { name: string; description: string; headli
         description: input.description,
       }),
       breadcrumbList([
-        { name: siteName, path: "/" },
+        { name: "Home", path: "/" },
+        { name: "Learn", path: "/learn" },
         { name: "Docs", path: "/docs" },
+      ]),
+    ],
+  };
+}
+
+export function learnHubPageGraph(input: { name: string; description: string }) {
+  const pageUrl = absoluteUrl("/learn");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage" as const,
+        "@id": `${pageUrl}#page`,
+        name: input.name,
+        description: input.description,
+        url: pageUrl,
+        inLanguage: "en",
+        isPartOf: { "@id": websiteId },
+        publisher: { "@id": organizationId },
+      },
+      breadcrumbList([
+        { name: "Home", path: "/" },
+        { name: "Learn", path: "/learn" },
+      ]),
+    ],
+  };
+}
+
+export function learnGuidePageGraph(input: {
+  path: string;
+  headline: string;
+  name: string;
+  description: string;
+  breadcrumbLabel: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle" as const,
+        "@id": `${absoluteUrl(input.path)}#article`,
+        headline: input.headline,
+        description: input.description,
+        url: absoluteUrl(input.path),
+        mainEntityOfPage: absoluteUrl(input.path),
+        inLanguage: "en",
+        datePublished: contentUpdatedIso,
+        dateModified: contentUpdatedIso,
+        author: { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        isPartOf: { "@id": websiteId },
+      },
+      breadcrumbList([
+        { name: "Home", path: "/" },
+        { name: "Learn", path: "/learn" },
+        { name: input.breadcrumbLabel, path: input.path },
       ]),
     ],
   };
@@ -193,7 +250,8 @@ export function glossaryPageGraph(input: { name: string; description: string }, 
         description: input.description,
       }),
       breadcrumbList([
-        { name: siteName, path: "/" },
+        { name: "Home", path: "/" },
+        { name: "Learn", path: "/learn" },
         { name: "Glossary", path: "/glossary" },
       ]),
       glossaryDefinedTermSet(terms),

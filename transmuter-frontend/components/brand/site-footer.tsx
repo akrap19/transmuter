@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/brand-mark";
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 import { footerColumns } from "@/lib/marketing/nav";
 import { externalLinks, teamEmail } from "@/lib/routes";
 
@@ -39,6 +40,8 @@ export function SiteFooter() {
           </a>
           {" · "}
           <a href={externalLinks.email}>{teamEmail}</a>
+          {" · "}
+          <CookieSettingsButton />
         </span>
       </small>
     </footer>

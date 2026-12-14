@@ -3,7 +3,7 @@ import { FaqList } from "@/components/brand/faq-list";
 import { betaNote } from "@/lib/marketing/beta-note";
 import { homeFaqs } from "@/lib/marketing/home-faq";
 import { linkFaqItems } from "@/lib/marketing/glossary-linkify";
-import { routes } from "@/lib/routes";
+import { learnGuidePath, routes } from "@/lib/routes";
 
 const rails = ["Reserves", "Governed escrow", "Pools nobody can pull or drain", "End of life"];
 
@@ -19,6 +19,7 @@ export function HomeEntry() {
           <small>A · NATIVE</small>
           <h3>Launching a token?</h3>
           <p>Launch with the full Transmuter stack already configured.</p>
+          <p>Presale, team vesting and liquidity are set in the contract before trading starts.</p>
           <Link href={routes.launchpad}>Open the launchpad →</Link>
         </article>
         <article>
@@ -37,6 +38,41 @@ export function HomeEntry() {
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+const homeGuides = [
+  {
+    title: "How do I run a token presale buyers can check?",
+    href: learnGuidePath("run-a-presale-buyers-can-check"),
+  },
+  {
+    title: "How should team tokens vest at a token launch?",
+    href: learnGuidePath("team-token-vesting"),
+  },
+  {
+    title: "Can the team pull the liquidity after a token launches?",
+    href: learnGuidePath("can-launch-liquidity-be-pulled"),
+  },
+] as const;
+
+export function HomeGuides() {
+  return (
+    <section className="content-section section-shell reveal">
+      <p className="eyebrow">GUIDES</p>
+      <h2>Guides</h2>
+      <p>One question per guide, answered with the figures in the contract.</p>
+      <ul className="learn-guide-list home-guides-list">
+        {homeGuides.map((guide) => (
+          <li key={guide.href}>
+            <Link href={guide.href}>{guide.title}</Link>
+          </li>
+        ))}
+      </ul>
+      <Link className="text-link learn-inline-cta" href={routes.learn}>
+        All guides →
+      </Link>
     </section>
   );
 }

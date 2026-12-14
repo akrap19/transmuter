@@ -38,8 +38,8 @@ describe("linkFaqGroups", () => {
     expect(hrefs).toContain(glossaryHref("end-of-life"));
   });
 
-  it("covers the 29 published questions", () => {
-    expect(faqGroups.flatMap((group) => group.items)).toHaveLength(29);
+  it("covers the 33 published questions", () => {
+    expect(faqGroups.flatMap((group) => group.items)).toHaveLength(33);
   });
 
   it("keeps the visible FAQ answers as the source strings", () => {

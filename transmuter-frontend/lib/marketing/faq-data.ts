@@ -108,6 +108,34 @@ export const faqGroups: FaqGroup[] = [
     "title": "Launching",
     "items": [
       {
+        "question": "Can I run a presale on Transmuter?",
+        "answers": [
+          "Yes. The rules of the sale sit in the contract. Buyers deposit USDC, deposits are final once the sale closes, and if a check fails at finalisation, the launch voids and every depositor gets their USDC back. Unsold sale tokens burn. After a 10-minute public countdown, the pools are seeded and claims open in one step.",
+          "[How to run a presale buyers can check](/learn/run-a-presale-buyers-can-check/)"
+        ]
+      },
+      {
+        "question": "Can the team dump their tokens at listing?",
+        "answers": [
+          "No. The team can hold at most 30% of supply, always vested, and nothing is released at listing. A cliff releases what has built up by then, and the schedule cannot be changed after launch. If the project reaches end of life, unvested team tokens burn.",
+          "[How team tokens vest](/learn/team-token-vesting/)"
+        ]
+      },
+      {
+        "question": "Can liquidity be pulled after launch?",
+        "answers": [
+          "No. Nobody can pull or drain a token's pools, including the creator and Transmuter. The pools take at least 10% of supply at launch and unwind only at end of life, when their cash is paid out to holders.",
+          "[Can launch liquidity be pulled?](/learn/can-launch-liquidity-be-pulled/)"
+        ]
+      },
+      {
+        "question": "How can buyers tell a team will not rug pull?",
+        "answers": [
+          "They can read what the contract prevents. No instruction lets the creator or Transmuter take the treasury, nobody can pull or drain the pools, and team tokens are always vested with nothing released at listing. Any holder can redeem at any time for a share of the reserves. The reserves program can be upgraded so bugs can be fixed. For now that takes Transmuter's 3-of-5 multisig, with its own signers; later it will take Transmuter plus the DAO council or the DAO's holders.",
+          "[What holders can check](/holders/)"
+        ]
+      },
+      {
         "question": "What is an EOL token?",
         "answers": [
           "An EOL token is a token configured to use Transmuter's treasury and end of life rules.",
