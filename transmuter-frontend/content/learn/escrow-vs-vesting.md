@@ -51,7 +51,6 @@
 
 # Escrow or vesting: what does each protect?
 
-*Last updated: [date] · Transmuter team*
 
 They protect different things. Vesting covers the tokens held by the team and investors, so they cannot sell at listing. Escrow covers the money raised for development, so it reaches the team on a schedule rather than at once. For funds raised in a token sale, the answer is escrow. On Transmuter, a project can use both.
 

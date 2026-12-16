@@ -51,7 +51,6 @@
 
 # How do I run a token presale buyers can check?
 
-*Last updated: [date] · Transmuter team*
 
 On Transmuter, the rules of the sale sit in the contract before anyone deposits. Buyers deposit USDC, and deposits are final once the sale closes. If a check fails at finalisation, the launch voids and every depositor gets their USDC back. Unsold sale tokens burn, and the token holds its own reserves from the first block.
 

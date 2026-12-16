@@ -27,7 +27,6 @@ Same `TechArticle` + `BreadcrumbList` pattern as the other guides, with headline
 
 # My token is already live. Can I add reserves and end of life rules?
 
-*Last updated: [date] · Transmuter team*
 
 [Opening, 40 to 60 words, once the route is known: yes or no, what changes to the token, and what it gains: its own reserves, redemption at any time, pools nobody can pull or drain, and end of life rules.]
 

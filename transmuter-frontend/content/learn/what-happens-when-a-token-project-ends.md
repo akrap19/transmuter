@@ -51,7 +51,6 @@
 
 # What happens to a token when the team stops building?
 
-*Last updated: [date] · Transmuter team*
 
 On Transmuter, any holder can redeem at any time for a share of the reserves. If the project fails, end of life can be proposed. A 30-day vote needs two-thirds, with a 10% quorum, followed by a 48-hour wait. Then unvested team tokens burn, unspent escrow returns to holders in USDC, the pools unwind, and the rest is paid out in the reserve assets.
 

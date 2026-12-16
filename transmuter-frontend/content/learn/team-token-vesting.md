@@ -51,7 +51,6 @@
 
 # How should team tokens vest at a token launch?
 
-*Last updated: [date] · Transmuter team*
 
 On Transmuter, the team can hold at most 30% of supply, and those tokens are always vested. Nothing is released at listing. A cliff releases what has built up by then, and vesting continues on the schedule after it. If the project reaches end of life, unvested team tokens burn. Investors can hold up to 30%, also vested, and their tokens never burn.
 

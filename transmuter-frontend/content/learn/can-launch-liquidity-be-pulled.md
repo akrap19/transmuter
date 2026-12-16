@@ -51,7 +51,6 @@
 
 # Can the team pull the liquidity after a token launches?
 
-*Last updated: [date] · Transmuter team*
 
 Not on Transmuter. A token's pools belong to its holders, and the contract manages them. Nobody can pull or drain them: not the creator, not Transmuter. At launch the pools take at least 10% of supply, paired at the sale price. A redemption takes only the redeemer's own share; the pools unwind in full only at end of life.
 

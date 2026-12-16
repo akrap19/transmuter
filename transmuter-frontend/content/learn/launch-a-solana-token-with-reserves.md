@@ -51,7 +51,6 @@
 
 # How do I launch a Solana token with reserves behind it?
 
-*Last updated: [date] · Transmuter team*
 
 On Transmuter, launching is free. You pick a basket of one to five reserve assets (at launch the choice is BTC, SOL and USDC), and the token holds its own reserves from the first block. Every transfer pays a fee of 0.60% to 2.00%, and part of it goes to the treasury and the pools. End of life rules are set before trading starts.
 

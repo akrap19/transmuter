@@ -51,7 +51,6 @@
 
 # Locked liquidity, burned LP or pools nobody can pull: what is the difference?
 
-*Last updated: [date] · Transmuter team*
 
 A lock keeps liquidity in place until a set date, and then it can be withdrawn. Burning LP tokens keeps it in place for good, but it then belongs to nobody and nothing comes back to holders. On Transmuter, nobody can pull or drain a token's pools. A redemption takes only the redeemer's own share; the pools unwind in full only at end of life, when they are paid out to holders.
 
