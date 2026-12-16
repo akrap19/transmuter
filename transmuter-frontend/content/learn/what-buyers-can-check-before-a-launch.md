@@ -51,7 +51,6 @@
 
 # What can buyers check before a token launch?
 
-*Last updated: [date] · Transmuter team*
 
 On Transmuter, a buyer can read the terms of a launch in the contract before depositing: the reserve basket, the transfer fee, the team and investor allocations, the escrow schedule, the pools, the end of life rules and who can upgrade the program. Buyers can check the contract instead of taking your word.
 

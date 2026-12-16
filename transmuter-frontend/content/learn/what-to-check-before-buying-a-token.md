@@ -51,7 +51,6 @@
 
 # What should a token buyer check before buying?
 
-*Last updated: [date] · Transmuter team*
 
 Check what the contract says, not what the team posts. Before you buy, look at what backs the token, whether you can get out without selling, how much of the supply the team and investors hold and when they can sell, whether the liquidity can be pulled, and who can change the contract. On a Transmuter token, all of this is set before trading starts.
 

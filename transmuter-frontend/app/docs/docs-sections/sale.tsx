@@ -26,7 +26,7 @@ export function SaleSection() {
             </tr>
             <tr>
               <td>Deposits</td>
-              <td>Can be withdrawn at any time before the sale concludes, for a small fee.</td>
+              <td>Can be withdrawn at any time until the sale closes, for a small fee.</td>
             </tr>
             <tr>
               <td>Distribution</td>

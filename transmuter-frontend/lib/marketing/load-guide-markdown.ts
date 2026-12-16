@@ -1,7 +1,5 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { contentUpdatedLabel } from "@/lib/seo/constants";
-
 function stripDeveloperNotes(markdown: string): string {
   return markdown
     .split("\n")
@@ -28,8 +26,8 @@ export function loadGuideMarkdown(slug: string): string {
   if (end !== -1) body = body.slice(0, end);
 
   body = stripDeveloperNotes(body);
-  body = body.replace(/\*Last updated: \[date\] · Transmuter team\*/i, `*Last updated: ${contentUpdatedLabel} · Transmuter team*`);
   body = body.replace(/^# .+\n+/m, "");
+  body = body.replace(/^\*Last updated: \[date\] · Transmuter team\*\n+/im, "");
   body = body.trim();
 
   const auditFooter =
