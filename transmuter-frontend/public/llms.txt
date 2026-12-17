@@ -22,9 +22,3 @@
 
 ## For launch platforms
 - [Integrate](https://www.transmuter.net/integrate/)
-
-## App
-- [Launchpad](https://www.transmuter.net/launchpad/): Create an EOL token.
-- [Simulator](https://www.transmuter.net/simulator/): See what holders could redeem at each point in a token's life.
-- [Access](https://www.transmuter.net/access/): Beta testing.
-- [Contact](https://www.transmuter.net/contact/): Write to the team at info@transmuter.net.
